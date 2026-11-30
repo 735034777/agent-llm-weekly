@@ -6,6 +6,10 @@
 
 | 项目 | 方向 | Star 快照 | 查询日期 | 许可 | 入选期刊 |
 | --- | --- | ---: | --- | --- | --- |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Skills / 前端开发 | 27,617 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-modern-web-guidance-discovery-004) |
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | 桌面自动化 / Agent 工具 | 27,386 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-agent-desktop-discovery-004) |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Skills / 视频创作 | 23,532 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-video-shotcraft-discovery-004) |
+| [kornia/kornia](https://github.com/kornia/kornia) | 计算机视觉 / 训练工具 | 12,461 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-kornia-discovery-004) |
 | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | Skill / 交互式科普 | 28,723 | 2026-11-23 | MIT；生成素材和第三方内容需另核权利。 | [003](content/003.md#item-anatomy-discovery-003) |
 | [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | OCR / 文档解析 | 93,018 | 2026-11-23 | Apache-2.0；模型、数据及第三方素材另按对应条款。 | [003](content/003.md#item-paddleocr-discovery-003) |
 | [huggingface/lerobot](https://github.com/huggingface/lerobot) | 机器人 / 具身智能 | 29,031 | 2026-11-23 | Apache-2.0；外部策略权重、数据集与硬件资料另核许可。 | [003](content/003.md#item-lerobot-discovery-003) |

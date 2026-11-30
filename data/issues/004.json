@@ -1,0 +1,817 @@
+{
+  "schema_version": 2,
+  "id": "004",
+  "title": "Agent 走进实验室，也走向代码交付",
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "published_on": "2026-11-30",
+  "summary": "本期关注 LLM 的群体行为模拟、材料发现系统与能力测量；新闻覆盖代码交付、运行时防护、儿童玩具监管、企业融资和 AI 编程人物话题。项目挑选现代 Web 技能、桌面操作、产品视频与计算机视觉四个方向，均为本刊首次推荐。",
+  "highlights": [
+    {
+      "entry_id": "mofgen-s43588-026-01058-x",
+      "text": "MOFGen：如何把模型生成的候选送到真实实验台？"
+    },
+    {
+      "entry_id": "claude-ship-20261123",
+      "text": "Claude Ship：代码写完之后，谁来审查、修复与批准？"
+    },
+    {
+      "entry_id": "video-shotcraft-discovery-004",
+      "text": "video-shotcraft：把真实产品页面变成可编辑的宣传片。"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "research",
+      "title": "论文与研究",
+      "intro": "回看近 30 天的正式论文与实验室文章；本期两篇期刊成果、一篇研究博客，按所引用版本的日期列出。",
+      "entries": [
+        {
+          "id": "cognitive-grounding-s43588-026-01080-z",
+          "title": "LLM 演得像一个人，群体行为也像吗？",
+          "date": "2026-11-16",
+          "date_label": "期刊在线发表",
+          "tags": [
+            "Nature Computational Science",
+            "多智能体模拟"
+          ],
+          "summary": "让 LLM 扮演供应链里的零售商、批发商等角色，每一步回答都像那么回事，合起来却未必像真实人群。这篇研究把行为决策模型中的定性规则写入提示，称为 cognitive grounding（用认知机制约束决策）。在啤酒分销游戏的 231 场模拟中，七种模型的行为轨迹都更接近由人类数据校准的参照。",
+          "links": [
+            {
+              "label": "论文与发表信息",
+              "url": "https://www.nature.com/articles/s43588-026-01080-z"
+            },
+            {
+              "label": "作者机构摘要",
+              "url": "https://www.networkscienceinstitute.org/publications/cognitive-grounding-improves-llm-simulation-of-collective-human-behavior"
+            },
+            {
+              "label": "PubMed 元数据",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/43040009/"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-11-30",
+            "scope": "核对出版社检索可读的摘要及数据可用性说明、作者机构摘要、PubMed 和 Crossmark 日期；出版社标为 Analysis，2026-11-16 在线发表，DOI 10.1038/s43588-026-01080-z。直接打开出版社全文和 PDF 受到访问限制，未通读全文或复现；231 是游戏模拟场次，不是 231 场新采集的人类实验。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "publication": {
+            "type": "journal",
+            "venue": "Nature Computational Science · Analysis",
+            "status": "published",
+            "evidence_url": "https://www.nature.com/articles/s43588-026-01080-z"
+          },
+          "insight": "研究比较了订货波动的幅度、时序和沿供应链传播的方式。未锚定的模型也会出现不稳定，但细节与人类参照不一致；加入决策规则后改善，并在独立经验数据、不同提示和记忆设计下得到支持。对社会模拟而言，“回答自然”与“集体动态可信”需要分别检验。",
+          "limits": "改善程度因角色和模型而异。结论支持在具体任务中继续验证这种模拟方法，不能据此把 LLM 普遍当作真人样本；本条仅依据可读摘要和元数据介绍。"
+        },
+        {
+          "id": "mofgen-s43588-026-01058-x",
+          "title": "MOFGen：从生成材料结构，走到实验台上的晶体",
+          "date": "2026-11-20",
+          "date_label": "期刊版发表（初稿见 2025 年 4 月）",
+          "tags": [
+            "Nature Computational Science",
+            "科学发现",
+            "本期细读"
+          ],
+          "summary": "MOFGen 把大模型、扩散模型、量子化学计算和合成筛选串成一套材料发现系统：先提出金属有机框架（MOF）的组成，再生成原子结构、筛除不合理候选，最后由实验人员开展合成。论文报告通过实验制得四种“AI 构想”的 MOF，证据从计算结构推进到了实际材料。",
+          "links": [
+            {
+              "label": "期刊原文",
+              "url": "https://www.nature.com/articles/s43588-026-01058-x"
+            },
+            {
+              "label": "PubMed 发表记录",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/43064736/"
+            },
+            {
+              "label": "早期预印本与版本历史",
+              "url": "https://arxiv.org/abs/2504.14110"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-11-30",
+            "scope": "读取出版社检索结果中可见的摘要、Overview、QForge、SynthABLE、Experimental validation、Discussion；与 PubMed 的 2026-11-20 正式版本、卷 6 页 1223—1234 交叉核对。直接打开出版社全文/PDF及 PMC 受到站点访问限制，未审阅全部方法和补充材料，未复现；引用正式发表日，不把 2025 年预印本称作本周首创。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。 arXiv v1 为 2025-04-18 23:54:25 UTC；其摘要写五种材料，正式期刊摘要改为四种，本条数字以正式版本为准。"
+          },
+          "publication": {
+            "type": "journal",
+            "venue": "Nature Computational Science · Article",
+            "status": "published",
+            "evidence_url": "https://www.nature.com/articles/s43588-026-01058-x"
+          },
+          "insight": "值得细读的是各环节如何交接：MOFMaster 接收目标，LinkerGen 给出化学组成，CrystalGen 生成结构，QForge 做初筛，SynthABLE 评估可合成性，QHarden 进一步优化，SynthGen 辅助规划实验。关键结果也有明确层次：计算候选经过筛选，实验人员挑选并开展合成，再用衍射表征核验。这里的 Agent 价值体现在连接专用工具与实验决策。",
+          "limits": "系统仍有人参与；部分候选经化学家调整后才进入合成。当前扩散模型最多处理 256 个原子，实验验证又主要聚焦锌基 MOF。四种成功材料不代表整个生成数据库都可合成，也不是完全无人实验室。"
+        },
+        {
+          "id": "perplexity-intelligence-20261122",
+          "title": "OpenAI 首席科学家：能否用困惑度追踪前沿能力？",
+          "date": "2026-11-22",
+          "date_label": "官方研究博客",
+          "tags": [
+            "预训练",
+            "能力评估"
+          ],
+          "summary": "Jakub Pachocki 提议，让困惑度成为实验室之间讨论模型进展的一项共同指标。它衡量模型预测后续文本的能力，数值越低通常预测越准。文章公开了 OpenAI 在固定内部代码数据快照上的部分测量，并讨论预训练进展与新能力出现之间的关系。",
+          "links": [
+            {
+              "label": "研究博客原文",
+              "url": "https://openai.com/index/perplexity-and-intelligence/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取官方全文及脚注，核对日期、作者、内部代码评估集说明、四项局限；不转述为同行评议论文、行业已达成的标准或可跨模型直接套用的能力阈值。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "publication": {
+            "type": "blog",
+            "venue": "OpenAI · Jakub Pachocki"
+          },
+          "insight": "它把一个值得跟踪的问题提出来：任务榜单不断更换，是否存在更连续的基础能力量尺？文章也倡议把测量透明度与前沿模型开发节奏联系起来；这些属于作者提出的研究与治理主张。",
+          "limits": "不同实验室的数据集与训练混合会影响比较；困惑度不直接对应实际任务，也无法覆盖推理时计算等能力来源。文中的内部数值不能直接拿来给其他模型划等级。"
+        }
+      ]
+    },
+    {
+      "kind": "news",
+      "title": "新闻动态",
+      "intro": "报道范围为 11 月 23—29 日；有明确时区的时间戳换算为北京时间，其余注明来源口径。",
+      "entries": [
+        {
+          "id": "claude-ship-20261123",
+          "title": "Claude Ship：把审查、修复和批准接到同一条流程里",
+          "date": "2026-11-23",
+          "date_label": "官方发布",
+          "tags": [
+            "产品",
+            "软件开发"
+          ],
+          "summary": "Anthropic 发布 Claude Ship，面向 GitHub 仓库串联 Code Review、PR Steward 和 Claude Approvals。已有的代码审查现已正式可用，后两项进入测试：PR Steward 处理测试失败、合并冲突和审查意见，Approvals 按团队写在仓库中的规则作出批准决定。仓库级服务面向 Team 和 Enterprise，开发者也可通过 Claude Code 的 /ship 发起流程。",
+          "links": [
+            {
+              "label": "官方介绍与适用范围",
+              "url": "https://claude.com/resources/articles/introducing-claude-ship"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取官方介绍、三个组件的权限分工、Availability 和计费说明。PR Steward 不负责批准或合并；/ship 的合并仍受开发者权限及分支保护约束。未试用产品。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "date_basis": "官方文章日期为 2026-11-23，页面没有给出精确时间及其时区，按发布方日期编目。",
+          "context": "这一步把关注点从“代码写出来”推进到“改动能否进入主分支”。批准规则仍由团队设定，仓库级使用按 token 计费。",
+          "image": {
+            "url": "https://assets.claude.com/2a72b687af32e0d798bd2859b12576be1f607f13.png",
+            "alt": "Claude Ship 官方流程图：代码审查发现问题，PR Steward 修复，Claude Approvals 根据团队规则批准",
+            "caption": "官方将三个环节画成一条流水线；批准后仍需满足仓库合并规则。",
+            "credit": "Anthropic / Claude",
+            "source_url": "https://claude.com/resources/articles/introducing-claude-ship",
+            "rights_note": "官方发布配图，以原始地址引用并保留来源；版权归原权利人，不将公开访问解释为开放许可。",
+            "checked_on": "2026-11-30"
+          }
+        },
+        {
+          "id": "shirudo-openai-cisco-20261123",
+          "title": "Shirudo：让 AI 为等待打补丁的系统加一道临时防护",
+          "date": "2026-11-23",
+          "date_label": "官方发布",
+          "tags": [
+            "网络安全",
+            "基础设施"
+          ],
+          "summary": "OpenAI 与 Cisco 推出开源运行时 Shirudo，利用 Linux 的 eBPF 在服务运行期间施加有针对性的防护。官方演示中，Codex 生成的防护在受控测试里阻止了一次针对运行中 Elasticsearch 的攻击，服务无需重启。运营人员测试并批准防护后，才将其部署到系统。",
+          "links": [
+            {
+              "label": "官方发布与技术演示入口",
+              "url": "https://openai.com/index/introducing-shirudo/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取 OpenAI 2026-11-23 公告中运行机制、受控测试、部署签名和长期目标。未读取演示完整代码、复现攻击或测试生产可靠性；与第 003 期 Codex 沙箱是不同系统和发布事件，不重复介绍沙箱。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "date_basis": "官方文章标注 2026-11-23，未提供精确时间及其时区，按发布方日期编目。",
+          "context": "目标是缩短“知道有漏洞”到“永久补丁上线”之间的暴露窗口。当前证据是一项受控测试，不能将其理解为已经覆盖任意漏洞或取代正式补丁。"
+        },
+        {
+          "id": "new-york-chatbot-toys-20261124",
+          "title": "纽约签署五年禁令，限制儿童聊天机器人玩具",
+          "date": "2026-11-25",
+          "date_label": "报道时间换算为北京时间",
+          "tags": [
+            "社会",
+            "儿童与 AI"
+          ],
+          "summary": "纽约州州长 Kathy Hochul 于当地时间 11 月 24 日签署法案，对儿童聊天机器人玩具实施五年暂停禁令。WAMC 报道，涉及可对话的毛绒玩具、玩偶和机器人，禁令在 90 天后生效。随着 AI 陪伴功能进入实体玩具，围绕儿童对话安全的监管开始直接影响产品销售。",
+          "links": [
+            {
+              "label": "WAMC / New York Public News Network 报道",
+              "url": "https://www.wamc.org/2026-11-24/new-york-bans-ai-chatbot-toys"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取 WAMC 全文、原始时间戳及州长办公室供图说明；报道明确签署日、五年期限和 90 天后生效。州议会页面未能直接打开，因此不进一步解读法条定义、例外或执法细则。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "date_basis": "WAMC 发布时间 2026-11-24 17:12 EST（UTC−5），换算北京时间为 11 月 25 日 06:12；实际签署日为纽约当地 11 月 24 日。",
+          "image": {
+            "url": "https://npr.brightspotcdn.com/dims4/default/bf55408/2147483647/strip/true/crop/7770x5397%2B0%2B0/resize/880x611%21/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff8%2F82%2F6404430641b0ae5b0c95f2799573%2F55672076015-5b981f505c-o.jpg",
+            "alt": "纽约州州长 Kathy Hochul 在玩具店签署法案，周围是出席活动的人员和玩具货架",
+            "caption": "11 月 24 日，Hochul 在哈莱姆 Grandma’s Place 书店与玩具店签署法案。",
+            "credit": "Don Pollard / Office of Gov. Kathy Hochul，经 WAMC 报道提供",
+            "source_url": "https://www.wamc.org/2026-11-24/new-york-bans-ai-chatbot-toys",
+            "rights_note": "采用 WAMC 页面自带的缩略图，保留 Don Pollard 与州长办公室署名并链接报道；未确认开放许可，版权归原权利人。已查看原图和 GitHub 代理图；本地直连媒体缩略图接口为 403，但 GitHub 图片代理实测为 200，可显示同一张照片。",
+            "checked_on": "2026-11-30"
+          }
+        },
+        {
+          "id": "sierra-series-f-20261123",
+          "title": "Sierra 宣布 17.5 亿美元融资，估值 300 亿美元",
+          "date": "2026-11-23",
+          "date_label": "公司及交易顾问公告",
+          "tags": [
+            "产业",
+            "企业服务"
+          ],
+          "summary": "企业 AI 客户服务平台 Sierra 宣布新一轮 17.5 亿美元融资，估值 300 亿美元，由 Greenoaks 与 Lightspeed 共同领投。参与交易的律所 Fenwick 同日确认了金额、估值和领投方。Sierra 表示将继续扩大面向企业客户的 Agent 平台。",
+          "links": [
+            {
+              "label": "Sierra 官方公告",
+              "url": "https://sierra.ai/blog/series-f-30b"
+            },
+            {
+              "label": "交易顾问 Fenwick 公告",
+              "url": "https://www.fenwick.com/insights/experience/fenwick-represents-sierra-175b-series-f-funding"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取 Sierra 公告及 Fenwick 交易公告，金额为 1.75 billion 美元，估值为 30 billion 美元，正确换算为 17.5 亿和 300 亿。不把公司 ARR 声明当作本周新数据，不推断资金到账日。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "date_basis": "公司与交易顾问公告均标注 2026-11-23，未提供精确时区，按公告日期编目。",
+          "context": "公司强调按业务结果收费，例如解决客户问题，而不只是按调用量收费。这反映了企业 Agent 商业化的一种路径。"
+        },
+        {
+          "id": "sam-corcos-legatum-20261125",
+          "title": "美国财政部 CIO 的 AI 游戏项目引来围观",
+          "date": "2026-11-25",
+          "date_label": "媒体报道",
+          "tags": [
+            "人物",
+            "AI 编程文化"
+          ],
+          "summary": "PC Gamer 报道，美国财政部首席信息官 Sam Corcos 正在用 AI 编程工具制作受《文明》启发的策略游戏 Legatum。由于财政部下属 FinCEN 同期披露网络安全事件，这个公开项目引来了对其工作安排的质疑。报道援引 Corcos 的回应称，主要是模型自行运行迭代循环。",
+          "links": [
+            {
+              "label": "PC Gamer 原始报道",
+              "url": "https://www.pcgamer.com/software/ai/as-the-us-treasury-suffers-a-cybersecurity-breach-its-chief-tech-guy-is-vibecoding-a-civilization-clone/"
+            },
+            {
+              "label": "作者公开项目",
+              "url": "https://github.com/samcorcos/legatum"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "读取 PC Gamer 2026-11-25 全文及其引用的公开仓库 README。当前 README 确认主要由 AI 编程 Agent 构建、2D 美术使用 AI；本条事件经过以当周报道为准，不把 11 月 30 日仓库新增功能倒填进新闻。未能独立核实当事人实际工作时段或原始 X 回复。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "date_basis": "PC Gamer 页面显示 Published 25 November 2026，未核得可稳定换算的精确时刻，按来源日期编目。",
+          "context": "能确认的是公开项目及围绕它的讨论；仅凭提交时间和同期事件，不能断言他耽误公务，更不能建立游戏开发与安全事件之间的因果关系。"
+        }
+      ]
+    },
+    {
+      "kind": "projects",
+      "title": "开源项目",
+      "intro": "从 HelloGitHub 第 128 期及项目原仓库挑选。本栏为本期发现，不表示项目刚刚发布；Star 与维护快照均采自 11 月 30 日，不回填到新闻周。",
+      "entries": [
+        {
+          "id": "modern-web-guidance-discovery-004",
+          "title": "Modern Web Guidance：让编程 Agent 用上现代浏览器能力",
+          "date": "2026-11-30",
+          "date_label": "本期发现；数据按核查日快照",
+          "tags": [
+            "Skills",
+            "前端开发"
+          ],
+          "summary": "这是由 Chrome、Edge、Firefox、MDN 团队及社区参与维护的一组技能与指南。Agent 遇到界面、布局或表单任务时，可以检索现代 Web 功能、兼容性和回退方案，减少照搬旧代码的情况。适合经常让 AI 写前端、又希望控制依赖和保持可访问性的开发者。",
+          "links": [
+            {
+              "label": "项目仓库",
+              "url": "https://github.com/GoogleChrome/modern-web-guidance"
+            },
+            {
+              "label": "固定版本 README",
+              "url": "https://github.com/GoogleChrome/modern-web-guidance/blob/2b4aa13a72dd47cd135b06ce5abfccd92e19b24f/README.md"
+            },
+            {
+              "label": "官方文档",
+              "url": "https://developer.chrome.com/docs/modern-web-guidance"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "从 HelloGitHub 第 128 期发现，回到原仓库读取 README、LICENSE；GitHub API 核对 star、归档状态、push 时间，读取最新提交信息及最近 issue/PR 标题和状态；固定提交 2b4aa13a72dd47cd135b06ce5abfccd92e19b24f。未安装或运行项目，提交和讨论快照只用于确认活动，不作为质量保证。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "GoogleChrome/modern-web-guidance",
+            "stars": 27617,
+            "checked_on": "2026-11-30",
+            "pushed_at": "2026-11-23T14:54:26Z",
+            "archived": false
+          },
+          "license": "Apache-2.0",
+          "getting_started": "先在 README 查看示例，可用 npx modern-web-guidance@latest search \"animate a dialog modal backdrop\" 检索指南；需要接入 Agent 时再按安装向导操作。",
+          "requirements": "Node.js 22 或更高；具体 Web 功能仍需按目标浏览器和用户群核对兼容性。"
+        },
+        {
+          "id": "agent-desktop-discovery-004",
+          "title": "agent-desktop：给 Agent 一套跨平台的桌面操作接口",
+          "date": "2026-11-30",
+          "date_label": "本期发现；数据按核查日快照",
+          "tags": [
+            "桌面自动化",
+            "Agent 工具"
+          ],
+          "summary": "agent-desktop 读取应用的系统无障碍树，把按钮、输入框等元素变成带引用的结构化快照，再让 Agent 按引用点击或输入。它提供命令行、C 库和 MCP 接口；模型与决策循环由调用方提供。适合想将已有 Agent 接到桌面应用的开发者。",
+          "links": [
+            {
+              "label": "项目仓库",
+              "url": "https://github.com/vercel-labs/agent-desktop"
+            },
+            {
+              "label": "固定版本 README",
+              "url": "https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "从 HelloGitHub 第 128 期发现，回到原仓库读取 README、LICENSE；GitHub API 核对 star、归档状态、push 时间，读取最新提交信息及最近 issue/PR 标题和状态；固定提交 e3d65c25fd9a5271b6cbc0c98b7761a4815377c0。未安装或运行项目，提交和讨论快照只用于确认活动，不作为质量保证。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "vercel-labs/agent-desktop",
+            "stars": 27386,
+            "checked_on": "2026-11-30",
+            "pushed_at": "2026-11-29T20:00:47Z",
+            "archived": false
+          },
+          "license": "Apache-2.0",
+          "getting_started": "按 README 安装后先运行 agent-desktop status 检查平台与权限，再从一个测试应用的 snapshot 开始；界面变化后重新获取元素引用。",
+          "requirements": "支持 macOS、Windows 和 Linux；需相应无障碍权限。能否识别某个应用，取决于它暴露的无障碍信息。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/vercel-labs/agent-desktop/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/assets/architecture-light.png",
+            "alt": "agent-desktop 架构图：外部 Agent 经命令行或 C 库接入核心，再调用三个操作系统的无障碍接口",
+            "caption": "项目不内置模型，负责把外部 Agent 的动作接到系统无障碍接口。",
+            "credit": "Vercel Labs / agent-desktop",
+            "source_url": "https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/assets/architecture-light.png",
+            "rights_note": "原仓库架构图，固定到已核对提交；仓库 LICENSE 为 Apache-2.0，保留作者和来源。",
+            "checked_on": "2026-11-30"
+          }
+        },
+        {
+          "id": "video-shotcraft-discovery-004",
+          "title": "video-shotcraft：用真实产品页面做可编辑的宣传片",
+          "date": "2026-11-30",
+          "date_label": "本期发现；数据按核查日快照",
+          "tags": [
+            "Skills",
+            "视频创作"
+          ],
+          "summary": "给 Claude Code 或 Codex 一段产品介绍，这套技能会围绕页面截图规划镜头，用 Remotion 编排动画、节奏和音效，交付可继续编辑的视频。镜头来自代码和已有素材，因此更适合产品演示、功能发布和界面展示，而不是凭空生成影视画面。",
+          "links": [
+            {
+              "label": "项目仓库",
+              "url": "https://github.com/Vincentwei1021/video-shotcraft"
+            },
+            {
+              "label": "固定版本 README",
+              "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/28c4648da7ad101cfdce7dd0576d646dca8dc439/README.md"
+            },
+            {
+              "label": "镜头预览",
+              "url": "https://vincentwei1021.github.io/video-shotcraft/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "从 HelloGitHub 第 128 期发现，回到原仓库读取 README、LICENSE；GitHub API 核对 star、归档状态、push 时间，读取最新提交信息及最近 issue/PR 标题和状态；固定提交 28c4648da7ad101cfdce7dd0576d646dca8dc439。未安装或运行项目，提交和讨论快照只用于确认活动，不作为质量保证。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "Vincentwei1021/video-shotcraft",
+            "stars": 23532,
+            "checked_on": "2026-11-30",
+            "pushed_at": "2026-11-29T06:01:37Z",
+            "archived": false
+          },
+          "license": "Apache-2.0",
+          "getting_started": "先看项目 Gallery 的镜头预览，再按 README 安装 skill；准备自己的页面、截图和文案，从一段简短产品演示开始。",
+          "requirements": "需要 Node.js、npm、ffmpeg/ffprobe；节拍分析另需 uv，页面抓取使用 Puppeteer。视频素材、配乐与 Remotion 的适用许可需分别核对。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/28c4648da7ad101cfdce7dd0576d646dca8dc439/assets/readme/cover.webp",
+            "alt": "video-shotcraft README 六宫格镜头预览，包括文字、标志、相机、界面卡片和聚光效果",
+            "caption": "原项目的动态镜头预览；实际制作使用自己的页面与素材。",
+            "credit": "Vincentwei1021 / video-shotcraft",
+            "source_url": "https://github.com/Vincentwei1021/video-shotcraft/blob/28c4648da7ad101cfdce7dd0576d646dca8dc439/assets/readme/cover.webp",
+            "rights_note": "引用项目 README 自带预览，固定提交；仓库代码采用 Apache-2.0，第三方素材和音频许可独立，不能由此推定全部资产可任意复用。",
+            "checked_on": "2026-11-30"
+          }
+        },
+        {
+          "id": "kornia-discovery-004",
+          "title": "Kornia：把图像处理和几何运算接进 PyTorch",
+          "date": "2026-11-30",
+          "date_label": "本期发现；数据按核查日快照",
+          "tags": [
+            "计算机视觉",
+            "训练工具"
+          ],
+          "summary": "Kornia 把图像增强、几何变换、局部特征和相机相关运算放进 PyTorch 张量流程，支持批处理，并让许多操作参与自动求导。它适合训练中同时变换图像与标注、优化相机或位姿参数，以及把视觉前后处理留在 GPU 上。",
+          "links": [
+            {
+              "label": "项目仓库",
+              "url": "https://github.com/kornia/kornia"
+            },
+            {
+              "label": "固定版本 README",
+              "url": "https://github.com/kornia/kornia/blob/444be2aa9f2bdea446229cb17990ada8d2fb9f58/README.md"
+            },
+            {
+              "label": "官方 Playground",
+              "url": "https://www.kornia.org/playground/"
+            },
+            {
+              "label": "官方文档",
+              "url": "https://kornia.readthedocs.io/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-11-30",
+            "scope": "从 HelloGitHub 第 128 期发现，回到原仓库读取 README、LICENSE；GitHub API 核对 star、归档状态、push 时间，读取最新提交信息及最近 issue/PR 标题和状态；固定提交 444be2aa9f2bdea446229cb17990ada8d2fb9f58。未安装或运行项目，提交和讨论快照只用于确认活动，不作为质量保证。 已对照第 001—003 期全部条目的论文标识、具体事件、仓库及标题摘要，无重复。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "kornia/kornia",
+            "stars": 12461,
+            "checked_on": "2026-11-30",
+            "pushed_at": "2026-11-25T19:46:27Z",
+            "archived": false
+          },
+          "license": "Apache-2.0",
+          "getting_started": "从 README 链接的 Hello World 教程或官方浏览器 Playground 开始，再按自己的 PyTorch 环境安装 kornia；先验证一个图像变换及梯度是否符合预期。",
+          "requirements": "需要 Python 与兼容的 PyTorch；GPU 并非所有用法的前提，也并非所有算子都可微。单张 CPU 图像处理未必比 OpenCV 更合适。"
+        }
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "id": "anthropic-engineering",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "阅读工程索引，最近可见的 Agent memory 已在第 001 期介绍，未重复入刊。"
+    },
+    {
+      "id": "openai-research",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "从官方索引进入并读完 11 月 22 日 Perplexity and Intelligence 及脚注；收录为研究博客，未将观点当作同行评议结论。"
+    },
+    {
+      "id": "deepmind",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "deepseek",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "qwen",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "hf-papers",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "检查 Fuse 2609.17496 的摘要与版本记录，初稿为 9 月 15 日且未见修订；11 月 25 日博客介绍不等于本周新论文，因此未选。另定位 MOFGen 早期预印本 2504.14110，正文采用 11 月正式期刊版。 已核对 MOFGen v1 的 2025-04-18 UTC 提交时间，材料数量采用正式版的四种，而非早期摘要的五种。"
+    },
+    {
+      "id": "openreview",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "openhands",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "langgraph",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "mini-swe-agent",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "vllm",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "metr",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "swebench",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "tau2",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "simon-willison",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "latent-space",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "deepseek-harness",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "hermes-agent",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "dify",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "langchain",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "browser-use",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "ollama",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "firecrawl",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "n8n",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "awesome-llm-apps",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "awesome-ai-agents",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "nature",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "核对 Nature Computational Science 两篇正式期刊文章的摘要、可读原文片段、机构及 PubMed 元数据；出版社直接全文/PDF访问受限。认知锚定仅做摘要级介绍，MOFGen 核查了架构、实验验证及讨论的可读片段。"
+    },
+    {
+      "id": "nature-human-behaviour",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "tmlr",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "jmlr",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "neurips",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "icml",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "iclr",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "acl",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "google-research",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "阅读 11 月 25 日社会推理 Fuse 博客与 11 月 23 日残差连接 DCA 博客，分别追到 9 月预印本和 ICML 2025 工作；不包装为本周新论文。"
+    },
+    {
+      "id": "meta-research",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "microsoft-research",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "nvidia-research",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "openai-news",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "检查官方新闻索引并读取 11 月 23 日 Shirudo 公告，区分受控测试、当前功能与长期目标。"
+    },
+    {
+      "id": "anthropic-news",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "检查 Anthropic 新闻入口，并补查 Claude 官方产品文章；读取 11 月 23 日 Claude Ship 原始发布，区分既有 Code Review 与新增 beta 组件。"
+    },
+    {
+      "id": "thinking-machines",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "nvidia-news",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "reuters",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "ap",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "techcrunch",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "检索发现 Claude Ship 与 Sierra 融资线索，最终事实及摘要改用公司和交易顾问原始公告；未复制媒体长文。"
+    },
+    {
+      "id": "the-verge",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "tomshardware",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "jiqizhixin",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "tibo",
+      "status": "unavailable",
+      "checked_on": "2026-11-30",
+      "note": "@thsottiaux 两条 11 月 26 日候选原帖（2125784147889393806、2125853628250599730）直接访问均返回 403；无法独立核实，不在正文发布 Codex 重置消息。"
+    },
+    {
+      "id": "karpathy",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "sama",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "tibo-archive",
+      "status": "partial",
+      "checked_on": "2026-11-30",
+      "note": "读取 crw.warpnav.com/history/ 的 11 月 26 日记录，仅用来定位 Tibo 原帖；社区记录不等于官方已确认，未入刊。"
+    },
+    {
+      "id": "hellogithub",
+      "status": "reviewed",
+      "checked_on": "2026-11-30",
+      "note": "确认最新期为第 128 期，阅读 Skills、人工智能及相关 Python 条目，从中选择 Modern Web Guidance、agent-desktop、video-shotcraft 和 Kornia；全部回原仓库核对。方法参考第 127 期，选题使用最新第 128 期。"
+    },
+    {
+      "id": "hellogithub-standards",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    },
+    {
+      "id": "github-trending",
+      "status": "not_checked",
+      "checked_on": "2026-11-30",
+      "note": "本期未独立检查此入口；不声称完成全网或该来源的穷尽监测。"
+    }
+  ],
+  "corrections": []
+}
