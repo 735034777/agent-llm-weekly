@@ -7,6 +7,13 @@
     <language>zh-CN</language>
     <atom:link href="https://raw.githubusercontent.com/735034777/agent-llm-weekly/main/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>第 005 期｜从推理训练到会学习的记忆</title>
+      <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-005</link>
+      <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-005</guid>
+      <description>研究关注推理训练、可在线更新的 Agent 记忆和对齐测量；新闻覆盖企业模型、医疗开发、机器人政策、游戏平台及密码迁移。项目挑选四个不同用途的工具，均为本刊首次推荐，快照取自 12 月 7 日实际核查。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
       <title>第 004 期｜Agent 走进实验室，也走向代码交付</title>
       <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-004</link>
       <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-004</guid>

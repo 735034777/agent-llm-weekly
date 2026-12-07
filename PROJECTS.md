@@ -6,6 +6,10 @@
 
 | 项目 | 方向 | Star 快照 | 查询日期 | 许可 | 入选期刊 |
 | --- | --- | ---: | --- | --- | --- |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Skills / 游戏开发 | 42,345 | 2026-12-07 | 模板代码采用 MIT；引擎、Claude Code 服务以及后来导入的音画素材各有自己的许可和费用，不能从模板许可推导。 | [005](content/005.md#item-claude-code-game-studios-discovery-005) |
+| [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) | 开发工具 / 并行 Agent | 12,959 | 2026-12-07 | MIT 或 Apache-2.0 双许可；仓库同时提供两份许可。接入的编程 Agent、模型服务另按各自条款使用。 | [005](content/005.md#item-worktrunk-discovery-005) |
+| [m-bain/whisperX](https://github.com/m-bain/whisperX) | 语音 / 字幕 | 26,555 | 2026-12-07 | 代码为 BSD-2-Clause。Whisper、语言对齐模型及说话人模型分别核对许可；README 标明 pyannote speaker-diarization-community-1 为 CC BY 4.0，使用还需接受模型访问条款。 | [005](content/005.md#item-whisperx-discovery-005) |
+| [microsoft/TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | 图像生成 / 3D | 13,473 | 2026-12-07 | 作者将模型与代码声明为 MIT；nvdiffrast、nvdiffrec 等依赖采用各自许可。输入图像、训练素材及输出中的第三方形象权利不由代码许可一并覆盖。 | [005](content/005.md#item-trellis2-discovery-005) |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Skills / 前端开发 | 27,617 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-modern-web-guidance-discovery-004) |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | 桌面自动化 / Agent 工具 | 27,386 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-agent-desktop-discovery-004) |
 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Skills / 视频创作 | 23,532 | 2026-11-30 | Apache-2.0 | [004](content/004.md#item-video-shotcraft-discovery-004) |
