@@ -6,6 +6,10 @@
 
 | 项目 | 方向 | Star 快照 | 查询日期 | 许可 | 入选期刊 |
 | --- | --- | ---: | --- | --- | --- |
+| [Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth) | Agent Skills / 地理推理 | 8,514 | 2026-12-14 | 代码与文档 MIT；部分 Wikipedia 衍生查找表 CC BY-SA 4.0。地图、街景与照片依各自来源条款。 | [006](content/006.md#item-geo-sleuth-discovery-006) |
+| [upscayl/upscayl](https://github.com/upscayl/upscayl) | 图像处理 / 桌面工具 | 54,311 | 2026-12-14 | 应用 AGPL-3.0；模型权重和自定义模型按各自许可使用，不能由应用许可证一概推定。 | [006](content/006.md#item-upscayl-discovery-006) |
+| [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech) | 语音生成 / 公开源码／条件许可 | 34,152 | 2026-12-14 | 代码及 Drama 3 适用 Fish Audio Community License：受条件约束，非无条件开源；S2-Pro 权重仍用 Fish Audio Research License。 | [006](content/006.md#item-fish-speech-discovery-006) |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | 本地推理 / 模型工具 | 139,184 | 2026-12-14 | 推理引擎 MIT；另行下载的模型权重按各模型许可证使用。 | [006](content/006.md#item-llama-cpp-discovery-006) |
 | [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Skills / 游戏开发 | 42,345 | 2026-12-07 | 模板代码采用 MIT；引擎、Claude Code 服务以及后来导入的音画素材各有自己的许可和费用，不能从模板许可推导。 | [005](content/005.md#item-claude-code-game-studios-discovery-005) |
 | [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) | 开发工具 / 并行 Agent | 12,959 | 2026-12-07 | MIT 或 Apache-2.0 双许可；仓库同时提供两份许可。接入的编程 Agent、模型服务另按各自条款使用。 | [005](content/005.md#item-worktrunk-discovery-005) |
 | [m-bain/whisperX](https://github.com/m-bain/whisperX) | 语音 / 字幕 | 26,555 | 2026-12-07 | 代码为 BSD-2-Clause。Whisper、语言对齐模型及说话人模型分别核对许可；README 标明 pyannote speaker-diarization-community-1 为 CC BY 4.0，使用还需接受模型访问条款。 | [005](content/005.md#item-whisperx-discovery-005) |

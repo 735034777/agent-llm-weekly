@@ -7,6 +7,13 @@
     <language>zh-CN</language>
     <atom:link href="https://raw.githubusercontent.com/735034777/agent-llm-weekly/main/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>第 006 期｜从研究提速到现实落地</title>
+      <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-006</link>
+      <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-006</guid>
+      <description>研究看科研 Agent 的随机试验、评测结论对设计选择的敏感性，以及 AI 研发加速的条件；新闻走向模型产品、洪水预报、人物、算力建设和劳动者体验。四个项目分别面向地理推理、图像放大、语音制作与本地推理，均为本刊首次推荐，资料与 stars 采用 12 月 14 日实际核查快照。</description>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
       <title>第 005 期｜从推理训练到会学习的记忆</title>
       <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-005</link>
       <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-005</guid>
