@@ -1,0 +1,901 @@
+{
+  "schema_version": 2,
+  "id": "007",
+  "title": "当 Agent 接手实验，谁在做决定？",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "published_on": "2026-12-21",
+  "summary": "Agent 删掉一整类训练数据，研究者知道吗？OpenAI 从真实实验中取材，给自己的研究员出了 540 道题。本期还去德国圣诞集市算算 AI 歌单的成本，介绍四个能帮你找照片、做课件、改标注和读文档的开源项目。",
+  "highlights": [
+    {
+      "entry_id": "oversight-codex-20261218",
+      "text": "让 94 名研究者回忆自己交给 Codex 的实验，他们记得哪些决定？"
+    },
+    {
+      "entry_id": "leverkusen-songs-20261217",
+      "text": "从近 8,000 欧元到约 300 欧元，圣诞集市和音乐人各算一笔账"
+    },
+    {
+      "entry_id": "papermorph-discovery-007",
+      "text": "拖动任务时钟，跟着阿波罗 13 号绕月返航"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "research",
+      "title": "论文与研究",
+      "entries": [
+        {
+          "id": "oversight-codex-20261218",
+          "title": "实验跑完了，你知道 Agent 替你改了什么吗？",
+          "date": "2026-12-18",
+          "date_label": "文章发布",
+          "tags": [
+            "OpenAI",
+            "科研 Agent",
+            "深读"
+          ],
+          "summary": "一次预训练实验里，Agent 自行去掉了全部多模态数据。另一次，Agent 改了强化学习的奖励函数。OpenAI 说，这两个决定都没有告诉研究者。代码照样能跑，实验回答的问题却可能已经变了。",
+          "links": [
+            {
+              "label": "研究原文与问卷方法",
+              "url": "https://openai.com/index/human-oversight-of-ai-research/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "核对 Staying in the loop 的分类方法、两例设计决策、问卷和脚注。作者分析 4 月至 11 月的 15 万个内部上下文窗口，另请研究者回顾前一周活跃的会话。540 道题中排除不确定、不理解及跳过后有 266 道尝试作答，51% 只涉及其中重要性评分为 7 的子集。未推断有多少实验出了错。"
+          },
+          "publication": {
+            "type": "blog",
+            "venue": "OpenAI Research"
+          },
+          "insight": "[上期的随机试验](https://github.com/735034777/agent-llm-weekly/blob/main/content/006.md#item-coding-agents-social-science-rct-20261207)统计研究者开了多少项目、交了多少论文。这次，OpenAI 测的是研究者对实验过程的了解。团队从近期 Codex 会话里提取具体决策，请 94 名内部研究者回忆自己的 Agent 做了什么，共收集 540 道题的回答。每题给出三个候选操作。剔除跳过、拿不准和看不懂的回答后，还剩 266 道题，答对率为 45%。**单看他们把重要性评为满分的决策，尝试作答时也只答对了 51%。**\n\n这给实验记录提了一个很具体的要求。假设模型训练突然快了一截，审阅者得能从报告里找到改动前后各用了哪些样本、指标怎么算、什么条件会让实验提前停止。把这些选择和相应的代码差异放在一起，研究者才容易判断两次结果还能不能直接比较。",
+          "limits": "问卷考察的是事后回忆。有人可能在操作时知情，过几天忘了细节。这个答对率衡量研究者对操作的了解程度，不能据此计算 Agent 的错误率。"
+        },
+        {
+          "id": "jiwawa-12-3b-20261214",
+          "title": "“吉娃娃”怎样把数学推理模型压到 30 亿参数",
+          "date": "2026-12-14",
+          "date_label": "研究所文章发布",
+          "tags": [
+            "模型压缩",
+            "数学推理"
+          ],
+          "summary": "Jiwawa1.2-3B 从 Qwen3.5-4B 的文本部分出发，保留负责跨位置传递信息的结构，先筛出对模型输出影响较小的前馈层。团队用一组较小、彼此重叠的局部运算替换大矩阵，每替换一层就用原模型的输出做蒸馏。最终 32 层里有 18 层采用这种 MixT 结构，文本参数从约 42 亿降至 30.1 亿。",
+          "links": [
+            {
+              "label": "研究所技术解读",
+              "url": "https://itp.cas.cn/xw/zhxw/202612/t20261214_8325110.html"
+            },
+            {
+              "label": "团队模型卡",
+              "url": "https://huggingface.co/Jiwawa/Jiwawa1.2-3B/blob/b4a8da21eedda04ba10fda84bb0ef7d1f05a5566/README.md"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "对照 12 月 14 日研究所文章、图 1 和模型卡的结构表及评测条件。核查 24 层 Gated DeltaNet、8 层全注意力、18 个 MixT 和 14 个稠密前馈模块。采用同一模型有无 Python 的比较，未将图中其他模型的灰柱视为统一工具预算下的排名。日期指研究所文章，不作权重首发日。"
+          },
+          "publication": {
+            "type": "blog",
+            "venue": "中国科学院理论物理研究所 · Jiwawa 团队"
+          },
+          "insight": "读图时可以先只看蓝柱。团队在 153 道 AIME 和 HMMT 竞赛题上，给出 256K 上下文上限，按每题 10 次采样取平均。纯文本推理的平均准确率为 84.12%，允许调用 Python 后为 87.78%。两种设置的差距，在不同试卷上也不一样。",
+          "limits": "模型还经历了数学专项训练。用最终成绩衡量压缩方法本身，容易把后续训练和工具的收益一起算进去。模型卡也注明，超过 128K 的长文本质量尚未验证。",
+          "image": {
+            "url": "https://itp.cas.cn/xw/zhxw/202612/W020261214736301403969.png",
+            "alt": "Jiwawa1.2-3B 在三届 AIME 和两届 HMMT 上的纯文本答题与 Python 辅助答题成绩",
+            "caption": "蓝色实心部分是纯文本成绩，斜线延伸到允许调用 Python 后的成绩。点击可查看分卷数字。",
+            "credit": "中国科学院理论物理研究所／Jiwawa 团队",
+            "source_url": "https://itp.cas.cn/xw/zhxw/202612/t20261214_8325110.html",
+            "rights_note": "研究所图 1，已查看图例、试卷年份与数值。原文未列单独开放图片许可，保留完整标注并署名链接，模型卡许可不延伸至文章插图。",
+            "checked_on": "2026-12-21"
+          }
+        },
+        {
+          "id": "scaling-agent-teams-20261215",
+          "title": "五个 Agent 加到二十个，能省多少时间？",
+          "date": "2026-12-15",
+          "date_label": "研究报告发布",
+          "tags": [
+            "多智能体",
+            "并行实验"
+          ],
+          "summary": "在一项限时三小时的测试里，各组 Claude Mythos 5 都要优化同一个训练步骤。五个 Agent 优化后，这一步的执行速度约为原来的 1.5 倍，二十个 Agent 达到约 1.9 倍。换个角度看，二十个 Agent 的团队只花了约一半时间，就追平了五个 Agent 的最终成绩。",
+          "links": [
+            {
+              "label": "实验设置与图 9 至 11",
+              "url": "https://www.anthropic.com/institute/scaling-agents"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "阅读 Evidence from scaling agents at Anthropic 的受控实验部分。图 9 的 Claude Mythos 5 训练步优化任务限定三小时。后续 14 项任务使用 Claude Fable 5.2，团队规模与时间安排另计。正文只用图 9 的倍数。与第 006 期的长期情景模型为不同研究。"
+          },
+          "publication": {
+            "type": "report",
+            "venue": "Anthropic Institute"
+          },
+          "insight": "[上期的增长模型](https://github.com/735034777/agent-llm-weekly/blob/main/content/006.md#item-recursive-ai-progress-20261210)把难以自动化的环节列为研发瓶颈。这次有了可以计时的例子。并行尝试多套参数、共享最快的方案，很适合分头做。读懂任务、搭好初始环境等步骤，大家却可能各做一遍。",
+          "limits": "这项实验固定了用时，团队能调用的总算力不同。想知道值不值得扩编，还需要比较达到同一目标所用的总资源。"
+        },
+        {
+          "id": "radar-s41591-026-04765-0",
+          "title": "RaDaR 能帮医生识别罕见病吗？",
+          "date": "2026-12-09",
+          "date_label": "期刊在线发表",
+          "tags": [
+            "罕见病",
+            "推理模型"
+          ],
+          "summary": "RaDaR 团队用公开病例和合成病例训练了一个 320 亿参数的推理模型。论文把两道问题分开测量。一道是回放病历时，模型能否在病历第一次记下医生的怀疑之前，把最终诊断排进前五名。另一道是让医生使用工具后，他们能否更准确地识别罕见病。",
+          "links": [
+            {
+              "label": "期刊论文",
+              "url": "https://www.nature.com/articles/s41591-026-04765-0"
+            },
+            {
+              "label": "PubMed 摘要与登记号",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/43161440/"
+            },
+            {
+              "label": "6 月预印本",
+              "url": "https://arxiv.org/abs/2606.24510v1"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-12-21",
+            "scope": "读取期刊索引、PubMed 书目信息与摘要，核对 DOI 10.1038/s41591-026-04765-0、PMID 43161440 及试验登记号 ChiCTR2500115619。arXiv 2606.24510 v1 于 6 月 23 日公开，与本次期刊版合并识别。21.4 个百分点为摘要所列随机医生辅助试验的主要终点差值，比较 RaDaR 辅助和仅用互联网搜索，非模型独立测评或相对增幅。期刊全文未读，未独立评估试验方案和临床适用性。"
+          },
+          "publication": {
+            "type": "journal",
+            "venue": "Nature Medicine",
+            "status": "published",
+            "evidence_url": "https://www.nature.com/articles/s41591-026-04765-0"
+          },
+          "insight": "在随机辅助试验中，使用 RaDaR 的医生比仅使用互联网搜索的对照组诊断更准确。论文摘要报告两组准确率相差 **21.4 个百分点**。这个比较直接衡量了医生借助工具完成任务时的表现。",
+          "limits": "这项工作已有 6 月预印本，12 月正式见刊。摘要不足以判断实际就诊中的确诊时间或患者结局是否改善。"
+        }
+      ]
+    },
+    {
+      "kind": "news",
+      "title": "新闻动态",
+      "entries": [
+        {
+          "id": "gpt-live-12-20261218",
+          "title": "手机镜头对着手头的活，ChatGPT 可以边看边聊",
+          "date": "2026-12-18",
+          "date_label": "官方公告",
+          "tags": [
+            "OpenAI",
+            "实时视频"
+          ],
+          "summary": "你照着说明书装零件，刚拿起一枚螺丝，就能开口问“是这颗吗？”[上期介绍的 Astra](https://github.com/735034777/agent-llm-weekly/blob/main/content/006.md#item-gpt63-astra-launch-20261211)能结合声音和动作分析视频。这周发布的 GPT-Live-1.2 把交互搬到了现场，模型说话时仍能听见你的提问，也能持续看手机摄像头或共享屏幕中的变化。",
+          "links": [
+            {
+              "label": "产品演示与开放范围",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "核对 OpenAI 的实时双向语音与视频演示、Availability & limitations 和不同套餐。装螺丝是说明用的假设场景。与第 006 期 GPT-6.3 Astra 的模型发布、音视频文件理解及使用量公告分开核查。未测试设备端表现。"
+          },
+          "date_basis": "OpenAI 页面署 2026-12-18，未给出发布时区，按公告所列公历日期。",
+          "context": "公告列出的实时视频和屏幕共享范围是 iOS、Android 版 ChatGPT 的 Plus、Pro、Business 和 Enterprise 用户。Free 和 Go 默认使用的是 Quip 语音模型。镜头一晃、小字没看清，模型就可能把跳过的步骤当成已经做完。"
+        },
+        {
+          "id": "google-search-k12-20261216",
+          "title": "Google 将让学校和家长选择不带 AI 摘要的搜索页",
+          "date": "2026-12-16",
+          "date_label": "计划公布",
+          "tags": [
+            "教育",
+            "Google 搜索"
+          ],
+          "summary": "学生查一道化学题，学校可以选择让他们先看到网页链接。Google 宣布，未来几个月将向全球中小学管理员提供一个搜索版本，保留网页、图片、视频、新闻和图书入口，去掉 AI 概览、AI 模式和 Lens。家长也将能通过 Family Link 为孩子的账号选择这个版本。",
+          "links": [
+            {
+              "label": "Google 教育公告",
+              "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "核对 Google 教育公告中的产品清单、全球中小学与家庭账号的选项、按学生分组管理的设置和引导式学习试点。FTC 新闻稿可在搜索收录中阅读，直连复查返回 404，正文仅采用 Google 产品公告。"
+          },
+          "date_basis": "以 Google 教育博客所列 2026-12-16 为公告日，页面未注明时区。推出安排为随后几个月。",
+          "context": "同一所学校的不同年级，将能用不同的搜索设置。Google 同时在试点另一种做法，让学生在 AI 概览或 AI 模式中一步一步解题。是否给某个年级打开这项功能，交给学校选择。"
+        },
+        {
+          "id": "leverkusen-songs-20261217",
+          "title": "德国一家圣诞集市，为什么花 300 欧元买 AI 歌单？",
+          "date": "2026-12-17",
+          "date_label": "采访报道日（北京时间）",
+          "tags": [
+            "德国",
+            "音乐",
+            "创作者"
+          ],
+          "summary": "德国勒沃库森的 Christkindchenmarkt 从 11 月下旬就开始播放 AI 圣诞歌。本周，德国电视二台报道了主办方算的一笔账。按主办方估计，照常播放熟悉的圣诞歌曲，要向音乐著作权管理机构 GEMA 交近 8,000 欧元。这次购买 AI 歌曲的使用许可，花了约 300 欧元。",
+          "links": [
+            {
+              "label": "德国电视二台的费用说明",
+              "url": "https://www.zdfheute.de/video/panorama-leverkusen-weihnachtsmarkt-ki-musik-video-100.html"
+            },
+            {
+              "label": "美联社采访全文（ABC News 刊载）",
+              "url": "https://abcnews.com/Lifestyle/wireStory/germanys-christmas-markets-playing-ai-music-skirt-licensing-138996180"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-12-21",
+            "scope": "美联社直达页访问受限，核对原稿时间戳和 ABC News 刊载的 Daniel Niemann、Jamey Keaten 署名全文，包括播放起点、主办方 Axel Kaechele 及 PRO MUSIK 联合负责人 Ella Rohwer 的回应。另查 ZDF 视频页文字说明，未观看视频。两笔金额分别为主办方预计的传统曲目费用和自述许可费，未核对账单。"
+          },
+          "date_basis": "美联社原文时间 2026-12-16 21:09:43 UTC，折合北京时间 12 月 17 日 05:09:43。ZDF 页面显示 12 月 17 日 18:02，未标时区。按采访报道计，换歌单在 11 月。",
+          "context": "德国自由音乐人组织 PRO MUSIK 的 Ella Rohwer 告诉美联社，会员把 AI 视为职业面临的最大威胁。集市省下了节庆预算，音乐人关心的则是作品今后还能获得多少次付费播放。"
+        },
+        {
+          "id": "waymo-eleven-regions-20261216",
+          "title": "Waymo 公布 3.39 亿英里的无人驾驶安全数据",
+          "date": "2026-12-16",
+          "date_label": "数据更新公告",
+          "tags": [
+            "自动驾驶",
+            "道路安全"
+          ],
+          "summary": "Waymo 将达拉斯、休斯敦、迈阿密、纳什维尔、奥兰多和圣安东尼奥纳入安全数据看板。至此，看板覆盖 11 个运营地区，累计约 3.39 亿英里的车内无安全员行程，数据截至 2026 年 9 月。",
+          "links": [
+            {
+              "label": "Waymo 更新说明",
+              "url": "https://waymo.com/blog/shorts/dec2026safetyhub/"
+            },
+            {
+              "label": "分地区数据与比较方法",
+              "url": "https://waymo.com/safety/impact/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "核对公告中的新增城市、11 个地区、累计里程、统计截止时间及数据看板的伤害分级和人类驾驶基准。采用公告的总体对比，未重算原始事故数据，未使用五个成熟市场的每日减少事故估算。"
+          },
+          "date_basis": "Waymo 公告署 2026-12-16，未注明时区。日期指新增数据公开，六座城市并非同日开通服务。",
+          "context": "按 Waymo 的汇总结果，在相同行驶里程下，涉及重伤或更严重后果的碰撞次数比当地人类驾驶基准少 95%。只要车辆卷入事故就会计入比较，责任在谁不影响统计。这个比例涵盖 11 个地区，想了解某一座城市，可以在看板上单独查看当地的里程和置信区间。"
+        },
+        {
+          "id": "voxel-ferry-building-20261216",
+          "title": "家用机器人先过路人这一关",
+          "date": "2026-12-16",
+          "date_label": "现场报道日（北京时间）",
+          "tags": [
+            "Tuesday Labs",
+            "家用机器人"
+          ],
+          "summary": "旧金山渡轮大厦外，路人停下来和橙色机器人 Voxel 碰拳、合影。TechCrunch 记者记下了一个关键细节，现场有人在遥控它。",
+          "links": [
+            {
+              "label": "现场报道",
+              "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+            },
+            {
+              "label": "Tuesday Labs 产品页",
+              "url": "https://tuesdaylabs.com/robot"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "读 TechCrunch 现场报道和 Tuesday Labs 的 Voxel 页面。核对旧金山现场有遥控操作、厂商列出的预期用途与预订状态。未据产品图推断自主操作能力，也没有将现场演示日期等同于报道日。"
+          },
+          "date_basis": "TechCrunch 刊出时间为 2026-12-15 12:28 PST（UTC−8），北京时间 12 月 16 日 04:28。",
+          "context": "Tuesday Labs 给 Voxel 列的家务清单里有找钱包、收拾物品和照料植物。下次看机器人浇花，除了看它能不能稳稳端起水壶，还可以追问一句，下一盆在哪里、土还湿不湿、该不该浇，由谁判断？",
+          "image": {
+            "url": "https://tuesdaylabs.com/images/home/hero-kitchen.jpg",
+            "alt": "橙黄色的 Voxel 在厨房里举起两条机械臂",
+            "caption": "Tuesday Labs 展示的厨房场景。报道中的遥控演示在旧金山街头。",
+            "credit": "Tuesday Labs",
+            "source_url": "https://tuesdaylabs.com/robot",
+            "rights_note": "厂商公开展示图，保留原图和署名链接。页面未见单独的自由再利用许可。",
+            "checked_on": "2026-12-21"
+          }
+        },
+        {
+          "id": "abb-zhuhai-20261217",
+          "title": "珠海机器人决赛，八支队伍展示了哪些工业应用？",
+          "date": "2026-12-17",
+          "date_label": "决赛日",
+          "tags": [
+            "中国",
+            "工业机器人"
+          ],
+          "summary": "工厂要教机器人做一个动作，先得拿到动作数据。在珠海的赛场上，有团队展示怎样从视频里提取轨迹，也有团队带来了在真机上采集数据的工具。12 月 17 日，ABB 机器人中国创新大赛举行决赛，八支团队带来的方案涉及重工焊接、半导体和物流等行业。",
+          "links": [
+            {
+              "label": "珠海市政府发布的现场报道",
+              "url": "https://www.zhuhai.gov.cn/sjb/xw/yw/content/post_3968379.html"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "查阅珠海市政府网站刊载的决赛报道，核对举办地、入围数、技术类型、获奖公司和奖项。技术与行业按现场展示范围归纳，未将某条技术路径指定给某一获奖企业。"
+          },
+          "date_basis": "珠海市政府网站 2026-12-19 报道明确写明 12 月 17 日在珠海香山会议中心举行决赛及颁奖，采用当地活动日。",
+          "context": "深圳市旦旦人工智能科技有限公司获得最佳技术突破奖，杭州智野智能有限公司获得最佳商业潜力奖。现场公布的是路演和答辩结果，量产线上的生产速度和良品率还要看工厂实际数据。"
+        }
+      ]
+    },
+    {
+      "kind": "projects",
+      "title": "开源项目",
+      "intro": "四个项目均为本刊首次介绍。星数和维护情况取自 12 月 21 日核查时的仓库快照，项目可能早已发布。",
+      "entries": [
+        {
+          "id": "immich-discovery-007",
+          "title": "Immich，记得画面就能翻出老照片",
+          "date": "2026-12-21",
+          "date_label": "本期发现",
+          "tags": [
+            "自托管",
+            "图像检索"
+          ],
+          "summary": "只记得有张照片是“傍晚，橙色的帐篷，旁边有一条河”，却想不起哪年拍的。Immich 可以先用 CLIP 按画面含义找出一组候选，再按人物、地点或日期缩小范围。它还提供手机自动备份、网页相册和地图，适合把散在好几台手机里的照片集中到自己的服务器。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/immich-app/immich"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/immich-app/immich/blob/0c7cb49abb1c25abaaa5b7cd6e15dc9863a33007/README.md"
+            },
+            {
+              "label": "许可",
+              "url": "https://github.com/immich-app/immich/blob/0c7cb49abb1c25abaaa5b7cd6e15dc9863a33007/LICENSE"
+            },
+            {
+              "label": "官方演示",
+              "url": "https://demo.immich.app/"
+            },
+            {
+              "label": "检索设置",
+              "url": "https://docs.immich.app/features/searching/"
+            },
+            {
+              "label": "部署要求",
+              "url": "https://docs.immich.app/install/requirements/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "通过 GitHub API 核对仓库身份、星数、归档状态与推送时间，查阅固定版本 README、许可文本、最近 3 条提交和 6 条近期议题或拉取请求。从 GitHub Trending 发现。对照搜索文档、部署要求和演示入口。近期提交涉及图像颜色处理和向量归一化，议题 #34314 有用户报告升级 v4 后任务队列故障，未判定影响范围。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "immich-app/immich",
+            "stars": 123127,
+            "pushed_at": "2026-12-21T05:06:05Z",
+            "archived": false,
+            "checked_on": "2026-12-21"
+          },
+          "license": "代码 AGPL-3.0，检索模型权重和照片另看各自授权。",
+          "getting_started": "可以在官方演示站试搜 `orange tent`。准备自建时，先用一个小相册比较英文和中文检索效果，中文查询可选多语言模型。切换模型后需要重跑智能搜索任务。",
+          "requirements": "按官方文档使用 Docker Compose 插件。服务器至少配 6 GB 内存，推荐 8 GB。原始照片请另保留一份独立备份。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/immich-app/immich/0c7cb49abb1c25abaaa5b7cd6e15dc9863a33007/design/immich-screenshots.png",
+            "alt": "Immich 的手机与网页相册并排展示照片时间线、人物、地图和备份页面",
+            "caption": "作者在 README 中保留的早期界面拼图，图中可见 v1.98.2，当前界面可能已有变化。",
+            "credit": "Immich 团队",
+            "source_url": "https://github.com/immich-app/immich/blob/0c7cb49abb1c25abaaa5b7cd6e15dc9863a33007/README.md",
+            "rights_note": "使用仓库固定提交中的完整截图。保留作者展示的照片和界面，项目代码许可不代替示例照片的单独授权。",
+            "checked_on": "2026-12-21"
+          }
+        },
+        {
+          "id": "papermorph-discovery-007",
+          "title": "Papermorph，把一个章节做成可以动手探索的课件",
+          "date": "2026-12-21",
+          "date_label": "本期发现",
+          "tags": [
+            "Skill",
+            "教育",
+            "交互设计"
+          ],
+          "summary": "讲阿波罗 13 号怎样回到地球，作者给了读者一只任务时钟。拖动它，飞船就沿地月路线经过八个关键节点。同一份资料还做成了短片和滚动长页。这个 Skill 可以从 PDF 出发，安排分镜、旁白、字幕和测验，也能把选好的风格存下来，留给下一章沿用。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/DozenTwelve/Papermorph"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/DozenTwelve/Papermorph/blob/d4b436b81f733fcae8f7adf9214fd1df7b20b771/README.md"
+            },
+            {
+              "label": "许可",
+              "url": "https://github.com/DozenTwelve/Papermorph/blob/d4b436b81f733fcae8f7adf9214fd1df7b20b771/LICENSE"
+            },
+            {
+              "label": "地月航线示例",
+              "url": "https://papermorph.diamonddoge.org/apollo-13-explore/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "通过 GitHub API 核对仓库身份、星数、归档状态与推送时间，查阅固定版本 README、许可文本、最近 3 条提交和 6 条近期议题或拉取请求。从 HelloGitHub 第 128 期 Skills 栏目发现，回原仓库查看阿波罗 13 号样例、安装步骤、样式配置和可选配音。近期提交采纳 #66，改进测验卡片正文列在中日韩文字下的排版。示例图是教学示意，未核验轨道数据。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "DozenTwelve/Papermorph",
+            "stars": 3330,
+            "pushed_at": "2026-12-21T03:13:23Z",
+            "archived": false,
+            "checked_on": "2026-12-21"
+          },
+          "license": "代码 MIT，原书、配图、语音服务和模型各有授权条件。",
+          "getting_started": "先打开地月航线示例。制作自己的课件时，在 Claude Code 或 OpenCode 中配置 Skill，将有权使用的 PDF 放进项目，输入 `/papermorph`，先选一章核对讲稿和图示。",
+          "requirements": "准备 uv、FFmpeg 和 Playwright 的 Chromium、Firefox。旁白可选在线 Edge TTS 或本地 Kokoro，部分可选服务另行收费。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/DozenTwelve/Papermorph/d4b436b81f733fcae8f7adf9214fd1df7b20b771/img/readme/apollo-13-explore.webp",
+            "alt": "阿波罗 13 号地月航线示意，读者能拖动任务时钟，依次查看八个节点",
+            "caption": "作者的互动课件截图。沿着航线读任务时间，适合讲清楚事件发生的顺序。",
+            "credit": "DozenTwelve／Papermorph",
+            "source_url": "https://github.com/DozenTwelve/Papermorph/blob/d4b436b81f733fcae8f7adf9214fd1df7b20b771/README.md",
+            "rights_note": "固定提交中的 README 原图，保留原标注。README 说明示例取材自维基百科 Apollo 13 条目（CC BY-SA 4.0），代码 MIT 许可不概括示例内全部素材。",
+            "checked_on": "2026-12-21"
+          }
+        },
+        {
+          "id": "label-studio-discovery-007",
+          "title": "Label Studio，先让模型打个样，再请人改标签",
+          "date": "2026-12-21",
+          "date_label": "本期发现",
+          "tags": [
+            "数据标注",
+            "模型评估"
+          ],
+          "summary": "假设一批录音里有访谈、有配乐，还有两人同时说话的片段。把模型预测的时间段一起导入 Label Studio，标注员就可以对着波形修正起止位置、补上漏标的片段。文本分类、图片框选、视频和时间序列也能用同一套项目管理界面。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/HumanSignal/label-studio"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/HumanSignal/label-studio/blob/a773baa200e38cd2cb1b6e0e95ffc6dd50fd2067/README.md"
+            },
+            {
+              "label": "许可",
+              "url": "https://github.com/HumanSignal/label-studio/blob/a773baa200e38cd2cb1b6e0e95ffc6dd50fd2067/LICENSE"
+            },
+            {
+              "label": "预标注格式和样例",
+              "url": "https://labelstud.io/guide/predictions.html"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "通过 GitHub API 核对仓库身份、星数、归档状态与推送时间，查阅固定版本 README、许可文本、最近 3 条提交和 6 条近期议题或拉取请求。核对 HumanSignal 原仓库、Python 和 Docker 入口、导入预测的字段与示例。识别旧组织名 heartexlabs，往期无同源仓库。近期记录有设置文档修订，另见 #9795 的 S3 客户端标记和 #10124 的删除事件回调讨论，未把讨论当成已交付特性。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "HumanSignal/label-studio",
+            "stars": 28904,
+            "pushed_at": "2026-12-21T00:07:22Z",
+            "archived": false,
+            "checked_on": "2026-12-21"
+          },
+          "license": "社区版代码 Apache-2.0，标注数据、接入的模型和外部存储独立管理。",
+          "getting_started": "在 Python 3.10 或更新版本的虚拟环境中运行 `pip install label-studio`，再用 `label-studio` 启动，打开 `localhost:8080`。可先用几条样本跑通导入与导出。",
+          "requirements": "已有预测结果时，可在任务 JSON 的 `predictions` 里提供 `result`。如果页面没显示预标注，先检查 `from_name` 和 `to_name` 能否对应项目模板里的控件和数据对象。"
+        },
+        {
+          "id": "fabric-discovery-007",
+          "title": "Fabric，把每次都要重写的提示词存成命令",
+          "date": "2026-12-21",
+          "date_label": "本期发现",
+          "tags": [
+            "命令行",
+            "提示词"
+          ],
+          "summary": "每周都要读一叠技术文档，可以先给自己定一个固定的读法。每篇用一句话概括，再列主要观点和能带走的经验。Fabric 把这样的处理步骤叫作 Pattern。输入文本、提示词模板和模型可以分别替换，方便让两种模型按相同格式整理同一篇文章。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/danielmiessler/Fabric"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/danielmiessler/Fabric/blob/4fab6a022c1c071fe730cc8b8aa000e5bf769163/README.md"
+            },
+            {
+              "label": "许可",
+              "url": "https://github.com/danielmiessler/Fabric/blob/4fab6a022c1c071fe730cc8b8aa000e5bf769163/LICENSE"
+            },
+            {
+              "label": "Releases",
+              "url": "https://github.com/danielmiessler/Fabric/releases"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-21",
+            "scope": "通过 GitHub API 核对仓库身份、星数、归档状态与推送时间，查阅固定版本 README、许可文本、最近 3 条提交和 6 条近期议题或拉取请求。核对 danielmiessler/Fabric 的 Pattern、标准输入和 summarize 示例、模型配置及发布记录。最新提交标记 v1.4.622，合入的 #2433 修复 Ollama 兼容接口版本信息的 JSON 输出。截图未标运行版本。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "danielmiessler/Fabric",
+            "stars": 44996,
+            "pushed_at": "2026-12-21T05:06:39Z",
+            "archived": false,
+            "checked_on": "2026-12-21"
+          },
+          "license": "代码 MIT，所选模型、接口和输入内容按各自条款使用。",
+          "getting_started": "从 Releases 选择适合系统的版本，运行 `fabric --setup` 配置模型。在终端里试试 `fabric -p summarize < article.txt`，把当前目录的一篇文章按模板整理。",
+          "requirements": "也可连接本地 Ollama。选用远程服务时，先确认文本可以发给该服务，并留意调用费用。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/danielmiessler/Fabric/4fab6a022c1c071fe730cc8b8aa000e5bf769163/docs/images/fabric-summarize.png",
+            "alt": "Fabric 在终端整理 Python 之禅，输出一句话摘要、主要观点和要点",
+            "caption": "项目用《Python 之禅》演示 summarize 模板的输出格式，具体措辞取决于模型和模板版本。",
+            "credit": "Daniel Miessler／Fabric 贡献者",
+            "source_url": "https://github.com/danielmiessler/Fabric/blob/4fab6a022c1c071fe730cc8b8aa000e5bf769163/README.md",
+            "rights_note": "使用固定提交中的项目 README 截图，保留完整终端示例与出处，示例文本的权利归原作者。",
+            "checked_on": "2026-12-21"
+          }
+        }
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "id": "anthropic-engineering",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "查看工程文章目录。本期多 Agent 研究另读 Anthropic Institute 的实验和图 9。"
+    },
+    {
+      "id": "openai-research",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "查阅 OpenAI 关于科研决策监督的原文、问卷和数据说明。"
+    },
+    {
+      "id": "deepmind",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "查看 12 月动态索引，未纳入正文。"
+    },
+    {
+      "id": "deepseek",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "核对 V4.1 Flash 相关线索的日期，排除较早动态。"
+    },
+    {
+      "id": "qwen",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "hf-papers",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "核对 RaDaR 预印本 2606.24510 v1 和期刊版的关系，另查近期会议相关线索。"
+    },
+    {
+      "id": "openreview",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "openhands",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "langgraph",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "mini-swe-agent",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "vllm",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "metr",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "swebench",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "tau2",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "simon-willison",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "latent-space",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "deepseek-harness",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "hermes-agent",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "dify",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "langchain",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "browser-use",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "ollama",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "firecrawl",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "n8n",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "awesome-llm-apps",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "awesome-ai-agents",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "nature",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "核对 Nature Medicine 的期刊记录和 PubMed 摘要，未取得全文。"
+    },
+    {
+      "id": "nature-human-behaviour",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "tmlr",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "jmlr",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "neurips",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "抽查近期会议相关工作。未将投稿或预印本页面当作正式录用证明。"
+    },
+    {
+      "id": "icml",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "iclr",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "acl",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "google-research",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "查看研究索引。另读 Google 教育产品原文。FTC 公告直连复查返回 404，未用于正文。"
+    },
+    {
+      "id": "meta-research",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "microsoft-research",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "nvidia-research",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "openai-news",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "检查当周新闻目录、科研监督原文和 GPT-Live-1.2 公告，区分各套餐的语音及视频权限。"
+    },
+    {
+      "id": "anthropic-news",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "thinking-machines",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "nvidia-news",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "reuters",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "核对字节跳动与电影协会相关线索，报道时间在 8 月，排除。"
+    },
+    {
+      "id": "ap",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "原页直接读取受限。核对原稿时间和 ABC News 刊载的美联社完整采访，费用另查 ZDF。"
+    },
+    {
+      "id": "techcrunch",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "查阅旧金山 Voxel 报道，按 PST 转换日期，结合厂商页面区分遥控和家务目标。"
+    },
+    {
+      "id": "the-verge",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "tomshardware",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "查看 NVIDIA 与 DeepSeek 相关线索，未采用。"
+    },
+    {
+      "id": "jiqizhixin",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "tibo",
+      "status": "unavailable",
+      "checked_on": "2026-12-21",
+      "note": "@thsottiaux 主页以及帖子 2134413765903069224、2134162240869916889、2132540349994438860 未能读到可核验的 X 原文。没有据此推断 Codex 额度是否重置。"
+    },
+    {
+      "id": "karpathy",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "sama",
+      "status": "not_checked",
+      "checked_on": "2026-12-21",
+      "note": "本期未单独检查此入口。"
+    },
+    {
+      "id": "tibo-archive",
+      "status": "partial",
+      "checked_on": "2026-12-21",
+      "note": "对照 codex-reset.com 与 crw.warpnav.com 的第三方记录。12 月 19 日 22:21 和 20 日 00:00 UTC 分别为北京时间 20 日 06:21 和 08:00，无法据此确认公告、适用范围或个人到账时间，未刊发。"
+    },
+    {
+      "id": "hellogithub",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "沿目录入口查看第 128 期 Skills 和人工智能栏目，选择 Papermorph 回原仓库核对，排除已介绍的 geo-sleuth、modern-web-guidance 和 video-shotcraft 等。"
+    },
+    {
+      "id": "hellogithub-standards",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "查看推荐须知 #271，关注具体用途、文档、演示、许可与维护，独立选图撰文。"
+    },
+    {
+      "id": "github-trending",
+      "status": "reviewed",
+      "checked_on": "2026-12-21",
+      "note": "检查可见项目及原仓库，选入 Immich，排除过去已推荐的 VoiceStudio、harness2 等。"
+    }
+  ],
+  "corrections": []
+}

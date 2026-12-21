@@ -6,6 +6,10 @@
 
 | 项目 | 方向 | Star 快照 | 查询日期 | 许可 | 入选期刊 |
 | --- | --- | ---: | --- | --- | --- |
+| [immich-app/immich](https://github.com/immich-app/immich) | 自托管 / 图像检索 | 123,127 | 2026-12-21 | 代码 AGPL-3.0，检索模型权重和照片另看各自授权。 | [007](content/007.md#item-immich-discovery-007) |
+| [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph) | Skill / 教育 / 交互设计 | 3,330 | 2026-12-21 | 代码 MIT，原书、配图、语音服务和模型各有授权条件。 | [007](content/007.md#item-papermorph-discovery-007) |
+| [HumanSignal/label-studio](https://github.com/HumanSignal/label-studio) | 数据标注 / 模型评估 | 28,904 | 2026-12-21 | 社区版代码 Apache-2.0，标注数据、接入的模型和外部存储独立管理。 | [007](content/007.md#item-label-studio-discovery-007) |
+| [danielmiessler/Fabric](https://github.com/danielmiessler/Fabric) | 命令行 / 提示词 | 44,996 | 2026-12-21 | 代码 MIT，所选模型、接口和输入内容按各自条款使用。 | [007](content/007.md#item-fabric-discovery-007) |
 | [Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth) | Agent Skills / 地理推理 | 8,514 | 2026-12-14 | 代码与文档 MIT；部分 Wikipedia 衍生查找表 CC BY-SA 4.0。地图、街景与照片依各自来源条款。 | [006](content/006.md#item-geo-sleuth-discovery-006) |
 | [upscayl/upscayl](https://github.com/upscayl/upscayl) | 图像处理 / 桌面工具 | 54,311 | 2026-12-14 | 应用 AGPL-3.0；模型权重和自定义模型按各自许可使用，不能由应用许可证一概推定。 | [006](content/006.md#item-upscayl-discovery-006) |
 | [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech) | 语音生成 / 公开源码／条件许可 | 34,152 | 2026-12-14 | 代码及 Drama 3 适用 Fish Audio Community License：受条件约束，非无条件开源；S2-Pro 权重仍用 Fish Audio Research License。 | [006](content/006.md#item-fish-speech-discovery-006) |
