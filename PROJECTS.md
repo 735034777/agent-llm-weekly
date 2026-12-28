@@ -6,6 +6,10 @@
 
 | 项目 | 方向 | Star 快照 | 查询日期 | 许可 | 入选期刊 |
 | --- | --- | ---: | --- | --- | --- |
+| [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | 信息筛选 / RSS | 21,057 | 2026-12-28 | 代码 MIT。订阅内容和所用模型服务各有条款。 | [008](content/008.md#item-horizon-discovery-008) |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | 文档解析 / 表格与公式 | 87,200 | 2026-12-28 | MinerU 自定义许可，基于 Apache-2.0 增加商业授权门槛和在线服务署名义务。模型权重与输入材料另查授权。 | [008](content/008.md#item-mineru-discovery-008) |
+| [Acly/krita-ai-diffusion](https://github.com/Acly/krita-ai-diffusion) | 数字绘画 / 局部重绘 | 11,127 | 2026-12-28 | 插件代码 GPL-3.0，底模、扩展和画作按各自许可使用。 | [008](content/008.md#item-krita-ai-diffusion-discovery-008) |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | Skills / 研究可视化 | 11,309 | 2026-12-28 | 仓库 Apache-2.0。外部模型、接口和素材另有使用条件。 | [008](content/008.md#item-demolab-discovery-008) |
 | [immich-app/immich](https://github.com/immich-app/immich) | 自托管 / 图像检索 | 123,127 | 2026-12-21 | 代码 AGPL-3.0，检索模型权重和照片另看各自授权。 | [007](content/007.md#item-immich-discovery-007) |
 | [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph) | Skill / 教育 / 交互设计 | 3,330 | 2026-12-21 | 代码 MIT，原书、配图、语音服务和模型各有授权条件。 | [007](content/007.md#item-papermorph-discovery-007) |
 | [HumanSignal/label-studio](https://github.com/HumanSignal/label-studio) | 数据标注 / 模型评估 | 28,904 | 2026-12-21 | 社区版代码 Apache-2.0，标注数据、接入的模型和外部存储独立管理。 | [007](content/007.md#item-label-studio-discovery-007) |

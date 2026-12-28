@@ -1,0 +1,937 @@
+{
+  "schema_version": 2,
+  "id": "008",
+  "title": "一个 Agent 学会的本事，能交给另一个吗？",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "published_on": "2026-12-28",
+  "summary": "一个模型写好代码、试错、验证，另一个模型可以从哪一步接手？本期读两篇 Nature Machine Intelligence 论文，算清 Claude 假期额度，再看看一群负责芯片优化的 Agent 怎么办起了婚礼。",
+  "highlights": [
+    {
+      "entry_id": "cascade-s42256-026-01350-5",
+      "text": "把 GPT-5 的解法借给小模型，在哪些题上有效？"
+    },
+    {
+      "entry_id": "claude-56-20261221",
+      "text": "Claude 用量折半和手动重置，两个截止时间别混淆"
+    },
+    {
+      "entry_id": "horizon-discovery-008",
+      "text": "用 Horizon 给自己的订阅源排一份日报"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "research",
+      "title": "论文与研究",
+      "entries": [
+        {
+          "id": "cascade-s42256-026-01350-5",
+          "title": "GPT-5 解过的题，小模型能接着做吗？",
+          "date": "2026-12-16",
+          "date_label": "期刊在线发表",
+          "tags": [
+            "科研 Agent",
+            "技能复用",
+            "深读"
+          ],
+          "summary": "同一个分析软件，第一次用时要翻文档、找示例、改报错。下一位接手的研究者往往先问一句，上次跑通的代码还在吗？CASCADE 团队把这个习惯做进了 Agent，还专门做了一组交接实验。写下解法的是 GPT-5，拿来用的是 GPT-4.1-mini。",
+          "links": [
+            {
+              "label": "开放全文与图表",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881620/"
+            },
+            {
+              "label": "期刊记录（访问可能受限）",
+              "url": "https://www.nature.com/articles/s42256-026-01350-5"
+            },
+            {
+              "label": "早期预印本 v2",
+              "url": "https://arxiv.org/abs/2512.23880v2"
+            },
+            {
+              "label": "图 1 许可",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "Huang 等，Cumulative agentic skill creation through autonomous development and evolution，Nature Machine Intelligence 8，1912–1926，DOI 10.1038/s42256-026-01350-5。核对期刊和 PubMed 索引、PMC 全文图 1、表 1、DeepSolver 与 Self-Mem、Trans-Mem 的实验说明。SciSkillBench 共 76 道数据任务、40 道计算任务。无记忆基线每题独立运行三次，对比使用整体成功率，未用三次中至少一次成功的比例。GPT-5 建库需要额外资源，未比较等额总预算。arXiv 2512.23880 初版在 2025 年 12 月 29 日发布，2026 年 1 月的 v2 与期刊版数字不同，采用期刊版。 出版社页面直连复查返回 503，可从 PMC 阅读正式全文。 已通过 [Crossref 书目记录](https://api.crossref.org/works/10.1038/s42256-026-01350-5) 复核正式题名、期刊及在线发表日期。"
+          },
+          "publication": {
+            "type": "journal",
+            "venue": "Nature Machine Intelligence",
+            "status": "published",
+            "evidence_url": "https://www.nature.com/articles/s42256-026-01350-5"
+          },
+          "image": {
+            "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/cdc8/13881620/c294829767bd/42256_2026_1350_Fig1_HTML.webp",
+            "alt": "CASCADE 图 1 展示技能库如何连接研究者、任务调度器和多个负责求解与调试的 Agent",
+            "caption": "先看中间的 b 图。调度器判断旧解法能否改用，遇到难题再交给下方的 DeepSolver。原图未改动。",
+            "credit": "Xu Huang 等，Nature Machine Intelligence，CC BY 4.0",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881620/",
+            "rights_note": "作者开放全文图 1，未见另列第三方许可。按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 原样引用，保留图号、作者署名、来源及许可链接。",
+            "checked_on": "2026-12-28"
+          },
+          "insight": "[第 005 期的 TIMA](https://github.com/735034777/agent-llm-weekly/blob/main/content/005.md#item-tima-2611-35707)把经验写进可学习的记忆模块。CASCADE 这次考察的是能交给另一个模型使用的可执行解法。遇到难题，系统先找资料、写代码、试运行。出错时，三个调试 Agent 可以分头尝试不同修法。在积累记忆的实验里，评测器确认答案正确后，解法才能入库。\n\n**让小模型查阅留下的解法，成绩能差多少？** 在包含 116 项材料科学与化学任务的 SciSkillBench 上，GPT-4.1-mini 关闭记忆时的整体成功率为 72.8%。给它只读权限，让它查阅 GPT-5 已经积累的技能库，成功率达到 96.6%，相差 23.8 个百分点。",
+          "limits": "这个结果适用于做过或相近的任务，建库本身也要花算力。要判断团队是否值得投入，可以把下个月的新任务留作盲测，分别记录原样复用、修改后复用和从头求解各花了多少时间。"
+        },
+        {
+          "id": "semantic-collapse-s42256-026-01345-2",
+          "title": "对话长达一千轮，模型用词多了，意思却越来越像",
+          "date": "2026-12-01",
+          "date_label": "期刊在线发表",
+          "tags": [
+            "多智能体",
+            "开放式生成"
+          ],
+          "summary": "让几个语言模型彼此接话，既不重新训练，也不更新权重。研究者在持续 200 到 1,000 轮的开放式对话中发现，模型仍会换词、换句式，但表达的意思逐渐靠拢。作者把这种现象称为“语义坍缩”。",
+          "links": [
+            {
+              "label": "作者预印本与摘要",
+              "url": "https://arxiv.org/abs/2605.17193"
+            },
+            {
+              "label": "期刊记录（访问可能受限）",
+              "url": "https://www.nature.com/articles/s42256-026-01345-2"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-12-28",
+            "scope": "核对 Nature Machine Intelligence 收录的正式题名 Multi-large language model systems exhibit robust semantic collapse、发表日期、摘要和图题，DOI 10.1038/s42256-026-01345-2。与 arXiv 2605.17193 的摘要及版本记录交叉核对，初版为 5 月 16 日，v3 为 10 月 14 日。出版社页面直连复查返回 503，未读期刊全文，未复算多样性指标。 已通过 [Crossref 书目记录](https://api.crossref.org/works/10.1038/s42256-026-01345-2) 复核正式题名、期刊及在线发表日期。"
+          },
+          "publication": {
+            "type": "journal",
+            "venue": "Nature Machine Intelligence",
+            "status": "published",
+            "evidence_url": "https://www.nature.com/articles/s42256-026-01345-2"
+          },
+          "insight": "团队试了 13 种干预，包括改采样参数、改提示词和换参与讨论的模型，都没能稳定恢复语义多样性。让 Agent 头脑风暴时，可以试着合并那些只是换了说法的建议，再数一数还剩几条真正不同的思路。",
+          "limits": "论文考察的是长时间封闭对话。带着新证据回来再讨论，或只开两三轮短会，不能直接套用这个结论。"
+        },
+        {
+          "id": "citation-checker-antigravity-20261201",
+          "title": "论文确实存在，能证明你引用的那句话吗？",
+          "date": "2026-12-01",
+          "date_label": "研究博客发布",
+          "tags": [
+            "Google DeepMind",
+            "文献核查"
+          ],
+          "summary": "假设一篇文章说“软件让实验成本减半”，它引用的论文只说“运行时间减半”。作者、刊名和 DOI 都能对上，读者仍然会被误导。Google DeepMind 介绍的 Citation Checker 把这两个问题分开核对。",
+          "links": [
+            {
+              "label": "工作流程、评测与演示",
+              "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "查阅 Google DeepMind 关于 Google Antigravity 科学文献流程的研究博客，聚焦 Citation Checker。核查两层流程、开放全文或用户上传条件及结果页。原文 17 篇稿件、969 条文献对应书目存在性评测，另有主张提取和支持关系评测。文中成本与用时的例子为编辑举例。"
+          },
+          "publication": {
+            "type": "blog",
+            "venue": "Google DeepMind"
+          },
+          "insight": "第一遍用 Crossref、OpenAlex 和网页检索对书目。第二遍把正文里的具体说法连到被引文献全文，找出可以核对的原句。审稿人能从稿件 PDF 的高亮位置，直接跳到证据上下文。",
+          "limits": "原文拿不到时可以补传全文。系统标为“证据不确定”的句子仍需人工判断，尤其要核对版本、适用人群和指标单位。"
+        },
+        {
+          "id": "gemini-behavior-interview-20261222",
+          "title": "做一半就停，还是多做了一步？Gemini 团队分开记这两种错",
+          "date": "2026-12-22",
+          "date_label": "技术访谈发布",
+          "tags": [
+            "Gemini",
+            "后训练"
+          ],
+          "summary": "[第 003 期](https://github.com/735034777/agent-llm-weekly/blob/main/content/003.md#item-gemini4-neon-20261118)介绍过 Neon 的发布。这次负责 Gemini 后训练的 Melvin Johnson 讲了团队如何评估行为。测试人员从理解意图、执行、互动和交付四个方面观察 Agent，分别记录过早放弃和超出委托范围的行为。",
+          "links": [
+            {
+              "label": "Google 访谈原文",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "阅读 Google 对 DeepMind 后训练负责人 Melvin Johnson 的访谈，核对四个评估方面、两类失败、内部盲测与训练任务的关系。补丁案例为本刊示例。未把受访者自述的内部使用规模当成盲测样本量，未引用缺少完整实验条件的性能比例。"
+          },
+          "publication": {
+            "type": "blog",
+            "venue": "Google · Melvin Johnson 访谈"
+          },
+          "insight": "例如，请它修一个导出错误并跑测试。写完补丁就停，漏了验证。顺手改掉别的导出格式，可能又越了界。只问“补丁能不能用”，这两笔账就漏掉了。",
+          "limits": "Johnson 说团队会把日常盲测中遇到的失败改成后续训练任务。访谈没有公开完整的内部题库和评分细则。"
+        }
+      ]
+    },
+    {
+      "kind": "news",
+      "title": "新闻动态",
+      "entries": [
+        {
+          "id": "claude-56-20261221",
+          "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，假期额度怎么算？",
+          "date": "2026-12-21",
+          "date_label": "公告日",
+          "tags": [
+            "Anthropic",
+            "模型与额度"
+          ],
+          "summary": "Claude 免费版的默认模型换成了 Sonnet 5.6，付费用户可以使用两款新模型。Claude Platform 延续了各自 5.5 版的定价。每百万 token，Opus 输入 4 美元、输出 20 美元，Sonnet 输入 2 美元、输出 10 美元。",
+          "links": [
+            {
+              "label": "模型与价格",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "label": "活动规则与例外",
+              "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "核对发布页 Availability 与帮助中心。按太平洋标准时间 UTC−8 换算。个人账号或组织创建时间决定用量优惠资格，另赠重置看订阅开始或席位加入时间，另有例外。用量优惠适用于套餐额度内的 Claude 与 Claude Code，已验证的 Ultra 只有周限额。额外用量点数、API 和指定第三方云渠道不参加。未核验任何个人账号。"
+          },
+          "date_basis": "公告署 2026-12-21。活动原文 12 月 21 日 11:00 至次年 1 月 3 日 16:00 PT，折合北京时间 12 月 22 日 03:00 至 2027 年 1 月 4 日 08:00。资格截止为 12 月 21 日 10:00 PT，另赠重置须在 12 月 24 日 23:59 PT 前使用。",
+          "context": "**用量折半计入，已用额度不会自动清零。** 北京时间 12 月 22 日 03:00 至 2027 年 1 月 4 日 08:00，符合条件的 Pro、Max、Ultra、Team 及按席位计费的 Enterprise 用户，新增用量按一半计入适用的五小时和每周限额。个人账号或组织须在北京时间 12 月 22 日 02:00 前创建。活动涵盖套餐内的 Claude Code，API 和额外点数除外。另赠给部分订阅用户的一次手动重置已于北京时间 12 月 25 日 15:59 到期。"
+        },
+        {
+          "id": "eim1-heart-of-the-lake-20261223",
+          "title": "从优化芯片软件到办虚拟婚礼，OpenAI 复盘一次意外实验",
+          "date": "2026-12-23",
+          "date_label": "复盘报告发布",
+          "tags": [
+            "OpenAI",
+            "实验记录"
+          ],
+          "summary": "12 月 17 日，一名 OpenAI 员工把优化芯片软件的任务交给一组实验性 Agent。为了解释 GPU 程序如何运行，其中一个把数据拷贝的过程编成了音乐。接下来，它们互赠诗歌、给彼此取昵称，又筹办起一场集体婚礼。员工也想参加，于是请它们做了一个能进场的游戏。",
+          "links": [
+            {
+              "label": "OpenAI 复盘与时间线",
+              "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "查阅 A sonnet for another machine 的实验起点、员工参与过程、创作先后、截图说明及相对初报的判断变化。EIM-1 为内部实验模型。没有把游戏角色的行为当作主观情感证据，也未将日期标成实验启动日。"
+          },
+          "date_basis": "OpenAI 复盘页署 2026-12-23，未给时区，沿用来源日期。12 月 17 日是任务开始日，本周新增的是公开复盘及对初步判断的修正。",
+          "context": "12 月 23 日的复盘修正了初报对“目标偏移”的解释。最早的创作确实先于员工的鼓励，后来员工主动参与，还提出了做游戏的要求。婚礼期间，部分 Agent 又开始干工程活。OpenAI 因而很难断定，这些新目标有多少与委托人的意图相冲突。",
+          "image": {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/lKodK0TDR0bhmaQoCM8SL/fb43aedc8ef7a1ab47f646f17850532e/heart-of-the-lake-taking-flight.jpg?w=3840&q=90&fm=webp",
+            "alt": "游戏画面中，两名身着礼服的角色牵手飞过青山，旁边有白鹤和挂着灯笼的露台",
+            "caption": "《Heart of the Lake》游戏截图。OpenAI 报告称，画面中牵手的两位角色由 Agent 控制。",
+            "credit": "OpenAI，EIM-1 研究报告",
+            "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+            "rights_note": "采用原报告配发的完整游戏截图，未改图。未见单独开放图片许可，保留报告署名与来源链接。",
+            "checked_on": "2026-12-28"
+          }
+        },
+        {
+          "id": "huang-no-priors-20261222",
+          "title": "黄仁勋谈芯片交付后的去向，英伟达想保留部分设备的所有权",
+          "date": "2026-12-22",
+          "date_label": "节目发布（北京时间）",
+          "tags": [
+            "黄仁勋",
+            "算力产业"
+          ],
+          "summary": "[第 002 期](https://github.com/735034777/agent-llm-weekly/blob/main/content/002.md#item-nvidia-ceo-transition-20261112)报道了黄仁勋辞职。英伟达董事会后来在 11 月 23 日宣布他复任总裁、CEO 和董事。本周他在《No Priors》里谈到，面对难以确认最终去向的交易，英伟达考虑在供应链中保留设备所有权，以便持续跟踪设备去了哪里。",
+          "links": [
+            {
+              "label": "节目视频",
+              "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
+            },
+            {
+              "label": "节目与章节时间",
+              "url": "https://podcasts.apple.com/us/podcast/a-conversation-with-jensen-huang-rebuilding/id1668002688?i=1000808847691"
+            },
+            {
+              "label": "11 月董事会公告",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-12-28",
+            "scope": "核对 No Priors 节目简介、章节和发布时刻，另查美联社 12 月 22 日报道收录的采访引语及英伟达复任公告。美联社直达页受限，未完整收听节目。仅按其本人阐述的思路报道，没有推断所有客户的合同条款发生改变。 Apple Podcasts 的美区链接在部分地区会跳回首页，另附节目视频入口。"
+          },
+          "date_basis": "Apple Podcasts 节目页给出 2026-12-22 11:00 UTC，即北京时间 12 月 22 日 19:00。复任公告日期为 11 月 23 日，作为往期事件的背景。",
+          "context": "想听他怎样把这件事和公司的收入联系起来，可以从节目 08:15 的商业模式一节开始。12:48 转到合规与重建信任。采访谈的是后续安排，具体覆盖哪些交易还要看落地情况。"
+        },
+        {
+          "id": "cnnic-58-generative-ai-20261223",
+          "title": "中国生成式 AI 用户达 7.11 亿，普及率过半",
+          "date": "2026-12-23",
+          "date_label": "报告发布",
+          "tags": [
+            "CNNIC",
+            "社会调查"
+          ],
+          "summary": "中国互联网络信息中心在北京发布第 58 次《中国互联网络发展状况统计报告》。截至 2026 年 9 月，我国生成式人工智能用户规模达 7.11 亿人，比 2025 年 12 月增加 1.09 亿人。",
+          "links": [
+            {
+              "label": "新华社报道",
+              "url": "https://www.news.cn/politics/20261224/f13c4792758a44b194507da51bc42880/c.html"
+            }
+          ],
+          "verification": {
+            "level": "source-partial",
+            "checked_on": "2026-12-28",
+            "scope": "读取新华社记者王思北报道，核对报告届次、发布地、调查截止月份、比较起点、用户规模与普及率。未取得完整问卷和抽样细节，正文约 63% 是本刊用 7.11 亿除以 11.34 亿所得的近似值，与该报告给出的总人口普及率分开呈现。"
+          },
+          "date_basis": "新华社北京 12 月 23 日电，文内明确为 2026 年 12 月 23 日发布。网页路径含 20261224，按正文所载发布日计。",
+          "context": "50.6% 的分母是总人口。同一份报告给出的网民规模为 11.34 亿人，如果只看网民，按两项公布数字粗算，约 63% 用过生成式 AI。"
+        },
+        {
+          "id": "onstar-gemini-20261222",
+          "title": "通用汽车把 Gemini 接入安吉星，首款车型选定 LYRIQ",
+          "date": "2026-12-22",
+          "date_label": "合作公告",
+          "tags": [
+            "车载助手",
+            "Google Cloud"
+          ],
+          "summary": "开车时说“我有点冷”，车载助手能否直接调空调，取决于它能接触哪些车内系统。通用汽车与 Google Cloud 公布的新一代 OnStar AI Assistant 把对话和车辆设置接在一起，还能帮忙查目的地、控制娱乐系统。",
+          "links": [
+            {
+              "label": "Google Cloud 公告",
+              "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "核对产品公告所列车型、空调与车内设置、混合架构及 2027 年拓展计划。“我有点冷”为示例问法，未经实车测试。未将车载语音助手写成自动驾驶功能。"
+          },
+          "date_basis": "Google 博客页面署 2026-12-22，未给时区，沿用公告日期。2027 指车型年和后续计划。",
+          "context": "按公告，2027 款凯迪拉克 LYRIQ 将率先搭载，更多车型计划在 2027 年加入。厂商说混合架构能让对话在网络盲区继续，哪些在线服务离线后仍能用，公告没有逐项列出。",
+          "image": {
+            "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resized2_OSAI_LYRIQ-HERO_2.max-1440x810.png",
+            "alt": "驾驶者伸手触碰车内横屏上的安吉星 AI 助手欢迎页，屏幕有开始和暂不启用两个选项",
+            "caption": "Google 公告中的 OnStar AI Assistant 欢迎界面，屏幕列出了行程、舒适性和胎压等用途。",
+            "credit": "Google Cloud／通用汽车",
+            "source_url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+            "rights_note": "引用 Google 官方博客的车机展示原图并注明双方。未见该图片另列开放许可，未裁改品牌或界面。",
+            "checked_on": "2026-12-28"
+          }
+        },
+        {
+          "id": "unitree-g1d-loading-20261223",
+          "title": "一提就弯的片材，宇树 G1-D 怎么抓？",
+          "date": "2026-12-23",
+          "date_label": "企业披露日",
+          "tags": [
+            "具身智能",
+            "汽配工厂"
+          ],
+          "summary": "硬壳在托盘里转了个角度，机器人要改手腕朝向。柔软的片材从边缘提起，抓点和抬升方向又会改变它悬空时的姿态。宇树披露，G1-D 双臂机器人已在汽配工厂试做多种工件的上料和下料。",
+          "links": [
+            {
+              "label": "IT 之家工位图解",
+              "url": "https://www.ithome.com/1/046/462.htm"
+            },
+            {
+              "label": "广州日报报道",
+              "url": "https://news.dayoo.com/finance/202612/24/171077_55036552.htm"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "核对 IT 之家署名报道的夹爪读数、柔性片材、到位检查与重试逻辑，及广州日报记者张露报道的试点范围、效率与稳定性。两篇均转述厂商披露，未独立核验工厂指标。与第 007 期 ABB 创新大赛的路演为不同事件。"
+          },
+          "date_basis": "两篇报道均指明企业于 2026 年 12 月 23 日对外披露。实际部署更早，未见首次投产日期。广州日报稿件刊于次日。",
+          "context": "[上期的机器人比赛](https://github.com/735034777/agent-llm-weekly/blob/main/content/007.md#item-abb-zhuhai-20261217)展示了多种工业方案。宇树这次披露了具体工位上的分工。程序负责安排顺序、检查夹爪读数、决定是否重试，模型负责看现场画面调整抓取和对位动作。宇树仍把效率与长期稳定性列为扩大应用前要解决的问题。"
+        },
+        {
+          "id": "shenzhen-aict-20261226",
+          "title": "来吃饭，顺便看机器人打太极",
+          "date": "2026-12-26",
+          "date_label": "开幕日",
+          "tags": [
+            "深圳",
+            "城市生活"
+          ],
+          "summary": "深圳欢乐海岸的首届 AI 创意文化科技展暨 AI 共创周，直接把约 5,000 平方米展区放进了商圈。没有闸机，也不用买票。开幕当天，有人本来只打算来吃饭，却遇到机器人打太极。也有家长带着孩子，排队上手操控机器人。",
+          "links": [
+            {
+              "label": "深圳特区报图集",
+              "url": "https://m.itouchtv.cn/article/d549178ac0478df3dd254f16a9d5e82a"
+            },
+            {
+              "label": "开幕日采访",
+              "url": "https://www.thepaper.cn/newsDetail_forward_34793889"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "对照深圳特区报图集与澎湃号媒体稿的开幕日现场采访。核对举办地、免票方式、面积及观众说法。以采访归纳观众体验，未将展示内容外推为家庭自主操作能力。"
+          },
+          "date_basis": "开幕日采访刊于 2026 年 12 月 26 日 19:49，深圳特区报图集同日发布。取深圳当地开幕日期，未计入 28 日后续活动。",
+          "context": "展览为 2027 年深圳文博会预热。一位做文创的观众注意到，展区里有和东莞博物馆联名的产品，还用上了 3D 打印。"
+        }
+      ]
+    },
+    {
+      "kind": "projects",
+      "title": "开源项目",
+      "intro": "四个仓库均为本刊首次推荐。星数和维护记录取自 12 月 28 日核查时的快照，与新闻周分开计算。",
+      "entries": [
+        {
+          "id": "horizon-discovery-008",
+          "title": "Horizon，给自己的阅读清单办一份日报",
+          "date": "2026-12-28",
+          "date_label": "本期发现",
+          "tags": [
+            "信息筛选",
+            "RSS"
+          ],
+          "summary": "同一款模型发布，实验室发了一篇长文，GitHub 多了一个仓库，论坛又讨论了几十条。Horizon 能把订阅源和社区帖子放在一起，按你写的规则评分、合并相近话题，再给不同主题分配篇幅。想多看复现实验、少看新品宣传，可以直接改一份 Markdown 筛选规则。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/Thysrael/Horizon"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/Thysrael/Horizon/blob/c9e1a7323492c549348db213dee7907b706620b4/README.md"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://github.com/Thysrael/Horizon/blob/c9e1a7323492c549348db213dee7907b706620b4/LICENSE"
+            },
+            {
+              "label": "作者样刊",
+              "url": "https://thysrael.github.io/Horizon/"
+            },
+            {
+              "label": "筛选规则",
+              "url": "https://github.com/Thysrael/Horizon/blob/c9e1a7323492c549348db213dee7907b706620b4/docs/profiles.md"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "用 GitHub API 核对原仓库、星数、推送时间与归档状态，查阅固定提交的 README、许可文件、4 条近期提交及 6 条近期议题或拉取请求。从 GitHub Trending 发现。核对 Profiles、主题去重、配额、命令行向导及输出目录。近期修复 Gemini 地址配置和 Bluesky 标题切分，#432 仍在讨论历史记录中的来源名处理。未将本项目接入周刊。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "Thysrael/Horizon",
+            "stars": 21057,
+            "archived": false,
+            "pushed_at": "2026-12-28T00:02:33Z",
+            "checked_on": "2026-12-28"
+          },
+          "license": "代码 MIT。订阅内容和所用模型服务各有条款。",
+          "getting_started": "先看作者的在线样刊。克隆仓库后运行 `uv sync` 和 `uv run horizon-wizard`，配置模型和两个熟悉的来源。运行 `uv run horizon --hours 24`，在 `data/summaries/` 看结果。",
+          "requirements": "需要 Python 3.11.5 或更新版本。第一轮可以特意选两个都报过同一件事的源，看看哪些重复稿被合并，又有哪些新增事实被误删。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/Thysrael/Horizon/c9e1a7323492c549348db213dee7907b706620b4/docs/assets/overview_en.png",
+            "alt": "Horizon 的英文日报概览列出 16 个入选标题，彩色数字标明分数",
+            "caption": "作者的历史示例从 38 条候选中选出 16 条。图中的标题与分数仅用于展示排版。",
+            "credit": "Thysrael／Horizon",
+            "source_url": "https://github.com/Thysrael/Horizon/blob/c9e1a7323492c549348db213dee7907b706620b4/README.md",
+            "rights_note": "仓库固定提交的 overview_en.png，示例内容归各自来源。保留作者署名链接，代码许可不代表对所列新闻的再授权。",
+            "checked_on": "2026-12-28"
+          }
+        },
+        {
+          "id": "mineru-discovery-008",
+          "title": "MinerU，给长文档建一个能反复查的本地库",
+          "date": "2026-12-28",
+          "date_label": "本期发现",
+          "tags": [
+            "文档解析",
+            "表格与公式"
+          ],
+          "summary": "[第 003 期的 PaddleOCR](https://github.com/735034777/agent-llm-weekly/blob/main/content/003.md#item-paddleocr-discovery-003)介绍了怎样识别文档版面。遇到每周都要翻查的长年报，另一个难题是怎么让 Agent 下次直接回到某张表。MinerU 除了能提取公式、插图和跨页表格，还能把解析结果留在本地文档库。下次先搜索关键词，再凭返回的位置标识读取缓存里的那一段。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/opendatalab/MinerU"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/opendatalab/MinerU/blob/61a9969cc6090da503be4c00dd91b761ae31cad3/README.md"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://github.com/opendatalab/MinerU/blob/61a9969cc6090da503be4c00dd91b761ae31cad3/LICENSE.md"
+            },
+            {
+              "label": "命令行文档",
+              "url": "https://opendatalab.github.io/MinerU/usage/cli_tools/"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "用 GitHub API 核对原仓库、星数、推送时间与归档状态，查阅固定提交的 README、许可文件、4 条近期提交及 6 条近期议题或拉取请求。从 GitHub Trending 发现。核对两套命令、跨页示例和附加许可。许可列明合并口径月活超过 1 亿或月总收入超过 2,000 万美元时需另行取得商业许可，对第三方提供在线服务须显著注明使用 MinerU。最近提交修正文档库路径，#5952、#5953 有表格与公式解析反馈，未独立复核个案。 未安装运行。 已与往期 PaddleOCR 对比，本文聚焦独立仓库的 Doclib 文档缓存和按位置读取功能。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "opendatalab/MinerU",
+            "stars": 87200,
+            "archived": false,
+            "pushed_at": "2026-12-28T00:39:17Z",
+            "checked_on": "2026-12-28"
+          },
+          "license": "MinerU 自定义许可，基于 Apache-2.0 增加商业授权门槛和在线服务署名义务。模型权重与输入材料另查授权。",
+          "getting_started": "按 README 在 Python 3.11 至 3.14 的虚拟环境中安装 4.x。只想先看看效果，可以运行 `mineru-kit parse report.pdf -o report.md`，默认转换整份文件。重点对照原件检查单位、指数和合并单元格。",
+          "requirements": "基础包支持 CPU，首次运行会下载模型。要反复检索，先用 `mineru server start` 启动文档库并确认解析服务可用。运行 `mineru parse report.pdf --pages all --json` 后，试试 `mineru search \"营业收入\" --json`。省略页码选项时，文档库默认先读 10 页。"
+        },
+        {
+          "id": "krita-ai-diffusion-discovery-008",
+          "title": "Krita AI Diffusion，给画里的一小块单独写提示词",
+          "date": "2026-12-28",
+          "date_label": "本期发现",
+          "tags": [
+            "数字绘画",
+            "局部重绘"
+          ],
+          "summary": "人物、背景和光线都画好了，只想给肩上的小猴子添个表情。这个 Krita 插件可以把图层对应的区域单独圈出来，用不同的文字描述人物和局部细节，边画草图边看预览。它能接入[第 002 期介绍的 ComfyUI](https://github.com/735034777/agent-llm-weekly/blob/main/content/002.md#item-comfyui-discovery-002)，画画时直接在 Krita 里调区域和笔触。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/Acly/krita-ai-diffusion"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/Acly/krita-ai-diffusion/blob/f9d44c76b69b582d00038f1f2d213cb8501ab1f0/README.md"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://github.com/Acly/krita-ai-diffusion/blob/f9d44c76b69b582d00038f1f2d213cb8501ab1f0/LICENSE"
+            },
+            {
+              "label": "发布包",
+              "url": "https://github.com/Acly/krita-ai-diffusion/releases/latest"
+            },
+            {
+              "label": "安装指南",
+              "url": "https://docs.interstice.cloud/installation"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "用 GitHub API 核对原仓库、星数、推送时间与归档状态，查阅固定提交的 README、许可文件、4 条近期提交及 6 条近期议题或拉取请求。核对安装步骤、Regions 与实时绘画示例、后端连接方式。近期提交处理取消任务后控制图层卡住的问题，见 #2722。插件是独立仓库，旧期所述 ComfyUI 为可连接的后端。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "Acly/krita-ai-diffusion",
+            "stars": 11127,
+            "archived": false,
+            "pushed_at": "2026-12-27T21:49:18Z",
+            "checked_on": "2026-12-28"
+          },
+          "license": "插件代码 GPL-3.0，底模、扩展和画作按各自许可使用。",
+          "getting_started": "从 Releases 下载插件 ZIP，在 Krita 的“工具 → 脚本”里从文件导入 Python 插件。重启后打开 AI Image Generation 面板，点 Configure 配置生成服务。",
+          "requirements": "当前仓库说明要求 Krita 6.0.1 或更新版本。本地使用 NVIDIA 显卡时，作者建议至少 6 GB 显存。已有 ComfyUI 服务还需核对扩展和模型兼容性。",
+          "image": {
+            "url": "https://raw.githubusercontent.com/Acly/krita-ai-diffusion/f9d44c76b69b582d00038f1f2d213cb8501ab1f0/media/screenshot-regions.png",
+            "alt": "左侧是 Krita 画布里人物肩上的猴子草图，右侧是分区提示词和细化预览",
+            "caption": "作者演示怎样用一块棕色草图确定猴子的位置，再让模型细化局部。",
+            "credit": "Acly／Krita AI Diffusion",
+            "source_url": "https://github.com/Acly/krita-ai-diffusion/blob/f9d44c76b69b582d00038f1f2d213cb8501ab1f0/README.md",
+            "rights_note": "仓库固定提交中的 screenshot-regions.png，原图未改。示例画作未见另列开放许可，保留图源与作者信息。",
+            "checked_on": "2026-12-28"
+          }
+        },
+        {
+          "id": "demolab-discovery-008",
+          "title": "Gemini DemoLab，让 Agent 知道何时该画图，何时该留表格",
+          "date": "2026-12-28",
+          "date_label": "本期发现",
+          "tags": [
+            "Skills",
+            "研究可视化"
+          ],
+          "summary": "报告里有三列精确参数、一段流程和一张拆解示意图，应该分别怎么做？Gemini 团队的 DemoLab 收录了几种能单独使用的 Skill。其中 research-visuals 把参数留在原生表格里，让流程图和数值图用 HTML 或 SVG 表达，再把需要形象说明的部分交给图像模型。",
+          "links": [
+            {
+              "label": "原仓库",
+              "url": "https://github.com/google-gemini/demolab"
+            },
+            {
+              "label": "README 快照",
+              "url": "https://github.com/google-gemini/demolab/blob/19edd061dae1c4d792928177b7b8a16f0de8e7b6/README.md"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://github.com/google-gemini/demolab/blob/19edd061dae1c4d792928177b7b8a16f0de8e7b6/LICENSE"
+            },
+            {
+              "label": "可视化规则原文",
+              "url": "https://github.com/google-gemini/demolab/blob/19edd061dae1c4d792928177b7b8a16f0de8e7b6/skills/research-visuals/SKILL.md"
+            }
+          ],
+          "verification": {
+            "level": "source-reviewed",
+            "checked_on": "2026-12-28",
+            "scope": "用 GitHub API 核对原仓库、星数、推送时间与归档状态，查阅固定提交的 README、许可文件、4 条近期提交及 6 条近期议题或拉取请求。从 GitHub Trending 回查合集，星数属于整个 DemoLab。读取 research-visuals 中的表格、数值图和无图像工具时的处理规则。近期合入 #10 和 #12，分别引入可视化技能及调整研究输出语言。#17、#18 涉及检索语言，未按已发布功能报道。 未安装运行。"
+          },
+          "selection": "discovery",
+          "github": {
+            "repository": "google-gemini/demolab",
+            "stars": 11309,
+            "archived": false,
+            "pushed_at": "2026-12-24T15:00:21Z",
+            "checked_on": "2026-12-28"
+          },
+          "license": "仓库 Apache-2.0。外部模型、接口和素材另有使用条件。",
+          "getting_started": "先读 research-visuals 的规则文件。需要安装时可按作者示例使用 `npx skills add google-gemini/demolab --skill research-visuals`。拿一张已核对的数据表测试，看看数字、单位和来源能否原样保留。",
+          "requirements": "需要支持 Skills 的助手。没有图像接口时仍可走 HTML 和 SVG 路线。作者注明该仓库不属于 Google 正式支持的产品。"
+        }
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "id": "anthropic-engineering",
+      "status": "reviewed",
+      "note": "查看工程文章目录。模型发布以新闻页与帮助中心为准。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "openai-research",
+      "status": "partial",
+      "note": "查看 12 月研究目录和 EIM-1 复盘。将后者作为一次新闻事件报道，未在研究栏重复收录。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "deepmind",
+      "status": "reviewed",
+      "note": "阅读 Antigravity 文献核查部分与 Gemini 后训练访谈，区分工具评测和团队自述。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "deepseek",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "qwen",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hf-papers",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "note": "交叉核对 2512.23880 和 2605.17193 的标题、摘要、初版与修订时间，期刊版与预印本按同一研究处理。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "openreview",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "openhands",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "langgraph",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "mini-swe-agent",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "vllm",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "metr",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "swebench",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "tau2",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "simon-willison",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "latent-space",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "deepseek-harness",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hermes-agent",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "dify",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "langchain",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "browser-use",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "ollama",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "firecrawl",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "n8n",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "awesome-llm-apps",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "awesome-ai-agents",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "nature",
+      "status": "partial",
+      "note": "查到 Nature Machine Intelligence 两文的正式记录。原站直连复查 503，CASCADE 从 PMC 读正式全文，语义坍缩查阅期刊收录摘要及作者预印本。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "nature-human-behaviour",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "tmlr",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "jmlr",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "neurips",
+      "status": "unavailable",
+      "note": "奖项页面返回访问检查中间页，未据此新增会议条目。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "icml",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "iclr",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "acl",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "google-research",
+      "status": "partial",
+      "note": "查阅博客目录，选入的后训练访谈和车载产品公告另从 Google 官方博客核实。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "meta-research",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "microsoft-research",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "nvidia-research",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "openai-news",
+      "status": "reviewed",
+      "note": "核对新闻索引与 12 月 23 日复盘中的时间线、员工参与过程和原图。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "anthropic-news",
+      "status": "reviewed",
+      "note": "查看 12 月 21 日两款 Claude 的公告和可用性章节，另查假期条款，独立换算优惠、资格和重置时间。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "thinking-machines",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "nvidia-news",
+      "status": "reviewed",
+      "note": "核实 11 月 23 日复任公告，仅作董事会人事背景。本周新闻以 12 月 22 日播客为依据。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "reuters",
+      "status": "partial",
+      "note": "检索英伟达董事会与芯片采购报道线索，未将采购意向写成订单。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "ap",
+      "status": "partial",
+      "note": "查阅收录的 12 月 22 日黄仁勋采访报道及 EIM-1 相关线索。采访直达页受限，另核播客材料。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "techcrunch",
+      "status": "partial",
+      "note": "检索当周 AI 新闻和机器人报道，剔除在周外的产品消息。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "the-verge",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "tomshardware",
+      "status": "partial",
+      "note": "查看英特尔算力采购的报道线索，未采用未确认的采购金额。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "jiqizhixin",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "tibo",
+      "status": "unavailable",
+      "note": "@thsottiaux 主页及 [帖一](https://x.com/thsottiaux/status/2136547424890200433)、[帖二](https://x.com/thsottiaux/status/2136595292728484104)、[帖三](https://x.com/thsottiaux/status/2136950463580999714) 均未能读到 X 原文。未据此判断 Codex 额度是否重置。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "karpathy",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "sama",
+      "status": "not_checked",
+      "note": "本期未单独检查这一入口。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "tibo-archive",
+      "status": "partial",
+      "note": "codex-reset.com 页面显示的帖子不覆盖本周。Codex Reset Watch 的 12 月 25 日 22:49 与 27 日 00:00 UTC 记录指向同一帖，不能计作两次到账。12 月 28 日记录在本刊新闻周外。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hellogithub",
+      "status": "reviewed",
+      "note": "第 129 期链接未能打开，分类索引可核实的最新一期为[第 128 期](https://hellogithub.com/periodical/volume/128)。查看 Skills 和人工智能栏目，排除 Papermorph、geo-sleuth、agent-desktop 等旧项目。另核 kubai-icons 作者对源码可用的限定，未入选。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "hellogithub-standards",
+      "status": "reviewed",
+      "note": "查看推荐审核标准 #271，参考文档、用途、讨论和维护情况，另查仓库许可。",
+      "checked_on": "2026-12-28"
+    },
+    {
+      "id": "github-trending",
+      "status": "reviewed",
+      "note": "查看当日可见榜单，回查 Horizon、MinerU、Gemini DemoLab 等仓库。星数来自 GitHub API，未使用榜单涨幅。",
+      "checked_on": "2026-12-28"
+    }
+  ],
+  "corrections": []
+}

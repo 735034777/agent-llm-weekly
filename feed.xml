@@ -7,6 +7,13 @@
     <language>zh-CN</language>
     <atom:link href="https://raw.githubusercontent.com/735034777/agent-llm-weekly/main/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>第 008 期｜一个 Agent 学会的本事，能交给另一个吗？</title>
+      <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-008</link>
+      <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-008</guid>
+      <description>一个模型写好代码、试错、验证，另一个模型可以从哪一步接手？本期读两篇 Nature Machine Intelligence 论文，算清 Claude 假期额度，再看看一群负责芯片优化的 Agent 怎么办起了婚礼。</description>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
       <title>第 007 期｜当 Agent 接手实验，谁在做决定？</title>
       <link>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-007</link>
       <guid>https://github.com/735034777/agent-llm-weekly/releases/tag/weekly-007</guid>
